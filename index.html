@@ -12,8 +12,8 @@
 </head>
 <body style="background-image: url('images/images.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
 
-    <!-- زر تسجيل الخروج العائم في أعلى اليمين -->
-    <button id="topLogoutBtn" onclick="showLogoutModal()" class="btn-primary btn-danger logout-top-right" style="display: none;">تسجيل الخروج 🚪</button>
+    <!-- زر تسجيل الخروج العائم في أعلى اليمين (بحجم صغير ومناسب وأنيق) -->
+    <button id="topLogoutBtn" onclick="showLogoutModal()" class="btn-primary btn-danger logout-top-right" style="display: none; padding: 6px 14px; font-size: 13px; border-radius: 8px;">تسجيل الخروج 🚪</button>
 
     <h1>⚜️ منصة الكشافة الرقمية ⚜️</h1>
 
@@ -42,7 +42,7 @@
             <input type="text" id="scoutCode" class="input-field" placeholder="كود الكشاف أو كود المشرف">
         </div>
 
-        <button onclick="login()" class="btn-primary">تسجيل الدخول</button>
+        <button onclick="login()" class="btn-primary" style="width: 100%;">تسجيل الدخول</button>
         <p id="errorMsg" style="color: red;"></p>
     </div>
 
@@ -234,9 +234,9 @@
         </div>
 
         <div id="stageFooterButtons" style="text-align: center; margin-top: 15px;">
-            <button onclick="toggleLeaderboardMenu()" class="admin-grid-btn" style="border-top: 4px solid #ff9800; width: 100%; margin-bottom: 10px;">
+            <button onclick="toggleLeaderboardMenu()" class="admin-grid-btn" style="border-top: 4px solid #ff9800; width: 100%; margin-bottom: 10px; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; cursor: pointer;">
                 <span class="icon">📊</span>
-                <span class="text">معرفة نقاط الأعضاء</span>
+                <span class="text" style="font-weight: bold; color: #333;">معرفة نقاط الأعضاء</span>
             </button>
             <br>
             <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%;">🔙 الرجوع للقائمة الرئيسية</button>
@@ -343,8 +343,8 @@
         <div style="background: white; padding: 20px; border-radius: 10px; text-align: center; width: 300px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
             <h3 style="margin-top: 0; color: #333;">خيارات المسابقات</h3>
             <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
-                <button onclick="selectSolveQuiz()" class="btn-primary" style="padding: 10px; cursor: pointer;">حل المسابقة</button>
-                <button onclick="selectQuizResults()" class="btn-primary" style="padding: 10px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 5px;">نتائج حل المسابقة</button>
+                <button onclick="selectSolveQuiz()" class="btn-primary" style="padding: 10px; cursor: pointer; width: 100%;">حل المسابقة</button>
+                <button onclick="selectQuizResults()" class="btn-primary" style="padding: 10px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 5px; width: 100%;">نتائج حل المسابقة</button>
             </div>
             <button onclick="closeQuizMenu()" style="margin-top: 15px; background: #ff4d4d; color: white; border: none; padding: 6px 15px; border-radius: 5px; cursor: pointer;">إغلاق</button>
         </div>
