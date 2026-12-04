@@ -12,7 +12,7 @@
 </head>
 <body style="background-image: url('images/images.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
 
-    <!-- زر تسجيل الخروج العائم في أعلى اليمين (بحجم صغير ومناسب وأنيق) -->
+    <!-- زر تسجيل الخروج العائم في أعلى اليمين -->
     <button id="topLogoutBtn" onclick="showLogoutModal()" class="btn-primary btn-danger logout-top-right" style="display: none; padding: 6px 14px; font-size: 13px; border-radius: 8px;">تسجيل الخروج 🚪</button>
 
     <!-- زر الإشعارات العائم في أعلى اليسار للقادة -->
@@ -74,6 +74,12 @@
             <div style="text-align: center; margin-top: 15px;">
                 <button onclick="backToScoutMenu()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
             </div>
+        </div>
+
+        <!-- صندوق الإشعارات الخاص بالكشاف أصبح هنا بداخل لوحته حصرياً -->
+        <div style="margin-top: 25px; text-align: right; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd;">
+            <h4 style="margin-top: 0; color: #1565c0; text-align: center;">🔔 صندوق الإشعارات والتنبيهات</h4>
+            <div id="memberNotificationsContainer"></div>
         </div>
     </div>
     
@@ -273,7 +279,7 @@
         </div>
     </div>
     
-    <!-- نافذة القائمة الفرعية للمحتويات (تضم زر النشر وزر إدارة المنشورات) -->
+    <!-- نافذة القائمة الفرعية للمحتويات -->
     <div id="contentsAdminMenuModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9998; justify-content:center; align-items:center;">
         <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:380px; text-align:center; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
             <button onclick="closeContentsAdminMenu()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
@@ -446,14 +452,8 @@
             <button onclick="sendCustomNotification()" class="btn-primary btn-purple" style="width:100%;">🚀 إرسال الآن</button>
         </div>
     </div>
-
-    <!-- قسم عرض الإشعارات الخاصة بالكشاف -->
-    <div style="margin-top: 20px; text-align: right; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd;">
-        <h4 style="margin-top: 0; color: #1565c0; text-align: center;">🔔 صندوق الإشعارات والتنبيهات</h4>
-        <div id="memberNotificationsContainer"></div>
-    </div>
     
-    <!-- تشغيل ملف Service Worker لتفعيل خاصية تطبيق الويب (PWA) -->
+    <!-- تشغيل ملف Service Worker لتفعيل تطبيق الويب (PWA) -->
     <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js')
