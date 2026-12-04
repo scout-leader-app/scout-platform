@@ -30,11 +30,13 @@ function previewSelectedImages(event) {
                 reader.onload = function(e) {
                     let img = document.createElement('img');
                     img.src = e.target.result;
-                    img.style.width = "60px";
-                    img.style.height = "60px";
+                    // حجم الصورة المصغرة لكي تظهر مرتبة بجانب بعضها
+                    img.style.width = "70px";
+                    img.style.height = "70px";
                     img.style.objectFit = "cover";
-                    img.style.borderRadius = "4px";
-                    img.style.border = "1px solid #ddd";
+                    img.style.borderRadius = "6px";
+                    img.style.border = "2px solid #4CAF50";
+                    img.style.boxShadow = "0 2px 5px rgba(0,0,0,0.2)";
                     previewList.appendChild(img);
                 }
                 reader.readAsDataURL(file);
