@@ -10,8 +10,8 @@ function closePublishModal() {
     if (modal) modal.style.display = 'none';
 }
 
-// دالة لعرض معاينة جميع الصور المختارة
-function previewSelectedImages(event) {
+// دالة لعرض معاينة جميع الصور المختارة (تم تصحيح الاسم ليتطابق مع HTML)
+function previewSelectedImage(event) {
     let files = event.target.files;
     let previewContainer = document.getElementById('imagePreviewContainer');
     let previewList = document.getElementById('previewList');
