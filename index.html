@@ -75,39 +75,52 @@
     </div>
     
     <!-- 3. الشاشة الرئيسية للقائد العام (الليدر) بتصميم شبكي احترافي -->
-<div id="adminMainPanel" class="box-card" style="display: none; text-align: center; background-color: #e3f2fd; width: 450px; max-width: 95%;">
-    <h2>👑 لوحة القائد العام (الليدر)</h2>
-    <p style="color: #555; font-size: 14px; margin-bottom: 10px;">اختر إجراء من لوحة التحكم:</p>
-    
-    <!-- شبكة الأزرار العلوية للمشرف العام -->
-    <div class="admin-grid-menu">
-        <button onclick="toggleGlobalQuizForm()" class="admin-grid-btn" style="border-top: 4px solid #7b1fa2;">
-            <span class="icon">➕</span>
-            <span class="text">إضافة مسابقة عامة</span>
-        </button>
+    <div id="adminMainPanel" class="box-card" style="display: none; text-align: center; background-color: #e3f2fd; width: 450px; max-width: 95%;">
+        <h2>👑 لوحة القائد العام (الليدر)</h2>
+        <p style="color: #555; font-size: 14px; margin-bottom: 10px;">اختر إجراء من لوحة التحكم:</p>
+        
+        <!-- شبكة الأزرار الاحترافية للمشرف العام -->
+        <div class="admin-grid-menu">
+            <button onclick="toggleGlobalQuizForm()" class="admin-grid-btn" style="border-top: 4px solid #7b1fa2;">
+                <span class="icon">➕</span>
+                <span class="text">إضافة مسابقة عامة</span>
+            </button>
 
-        <button onclick="showQuizTrackingPanel()" class="admin-grid-btn" style="border-top: 4px solid #0288d1;">
-            <span class="icon">📊</span>
-            <span class="text">متابعة حلول المسابقات</span>
-        </button>
+            <button onclick="showQuizTrackingPanel()" class="admin-grid-btn" style="border-top: 4px solid #0288d1;">
+                <span class="icon">📊</span>
+                <span class="text">متابعة حلول المسابقات</span>
+            </button>
 
-        <button onclick="openContentsAdminMenu()" class="admin-grid-btn" style="border-top: 4px solid #2e7d32; grid-column: span 2;">
-            <span class="icon">📢</span>
-            <span class="text">إدارة ونشر المحتويات والملفات</span>
-        </button>
+            <button onclick="openContentsAdminMenu()" class="admin-grid-btn" style="border-top: 4px solid #2e7d32; grid-column: span 2;">
+                <span class="icon">📢</span>
+                <span class="text">إدارة ونشر المحتويات والملفات</span>
+            </button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #b0bec5; margin: 15px 0;">
+        
+        <p style="font-weight: bold; color: #1565c0; margin-bottom: 10px;">اختر لوحة التحكم الخاصة بالقطاع:</p>
+
+        <!-- شبكة أزرار القطاعات بشكل احترافي ومتناسق -->
+        <div class="admin-grid-menu">
+            <button onclick="openStageControl('ابتدائي')" class="admin-grid-btn" style="border-top: 4px solid #00796b;">
+                <span class="icon">🎒</span>
+                <span class="text">قطاع الابتدائي</span>
+            </button>
+            <button onclick="openStageControl('إعدادي')" class="admin-grid-btn" style="border-top: 4px solid #0288d1;">
+                <span class="icon">📘</span>
+                <span class="text">قطاع الإعدادي</span>
+            </button>
+            <button onclick="openStageControl('ثانوي')" class="admin-grid-btn" style="border-top: 4px solid #6a1b9a;">
+                <span class="icon">🎓</span>
+                <span class="text">قطاع الثانوي</span>
+            </button>
+            <button onclick="openStageControl('جامعي')" class="admin-grid-btn" style="border-top: 4px solid #f57c00;">
+                <span class="icon">🏛️</span>
+                <span class="text">قطاع الجامعي</span>
+            </button>
+        </div>
     </div>
-
-    <hr style="border: 0; border-top: 1px solid #b0bec5; margin: 15px 0;">
-    
-    <p style="font-weight: bold; color: #1565c0; margin-bottom: 10px;">اختر لوحة التحكم الخاصة بالقطاع:</p>
-
-    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
-        <button onclick="openStageControl('ابتدائي')" class="btn-primary btn-blue" style="margin: 0;">قطاع الابتدائي 🎒</button>
-        <button onclick="openStageControl('إعدادي')" class="btn-primary btn-blue" style="margin: 0;">قطاع الإعدادي 📘</button>
-        <button onclick="openStageControl('ثانوي')" class="btn-primary btn-blue" style="margin: 0;">قطاع الثانوي 🎓</button>
-        <button onclick="openStageControl('جامعي')" class="btn-primary btn-blue" style="margin: 0;">قطاع الجامعي 🏛️</button>
-    </div>
-</div>
 
     <!-- قائمة إضافة مسابقة عامة المتكاملة -->
     <div id="globalQuizBox" class="box-card" style="display: none; background-color: #e3f2fd; text-align: right; width: 450px; max-width: 95%;">
