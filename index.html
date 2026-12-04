@@ -137,12 +137,12 @@
         </div>
     </div>
 
-    <!-- 4. لوحة تحكم القطاع بتصميم شبكي أنيق -->
+    <!-- 4. لوحة تحكم القطاع -->
 <div id="stageControlBox" class="box-card" style="display: none; background-color: #f1f8e9;">
     <h3 id="stageTitle" style="text-align: center; color: #2e7d32; margin-bottom: 20px;"></h3>
     
     <!-- شبكة أزرار لوحة تحكم القطاع -->
-    <div class="admin-grid-menu">
+    <div id="stageMainButtons" class="admin-grid-menu">
         <button onclick="showAdminSection('addMember')" class="admin-grid-btn" style="border-top: 4px solid #00796b;">
             <span class="icon">👤</span>
             <span class="text">إضافة عضو</span>
@@ -169,8 +169,8 @@
         </button>
     </div>
 
-    <!-- 1. قسم إضافة عضو -->
-    <div id="addMemberSec" class="sub-panel" style="display: none;">
+    <!-- 1. قسم إضافة عضو (مخفي افتراضياً) -->
+    <div id="addMemberSec" class="sub-panel">
         <h4>إضافة كشاف جديد للقطاع</h4>
         <input type="text" id="newScoutName" class="input-field" placeholder="الاسم الثلاثي..."><br>
         <input type="text" id="newScoutPhone" class="input-field" placeholder="رقم الهاتف..."><br>
@@ -181,19 +181,18 @@
         <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
     </div>
 
-    <!-- 2. قسم إضافة مسابقة -->
-    <div id="addQuizSec" class="sub-panel" style="display: none;">
+    <!-- 2. قسم إضافة مسابقة (مخفي افتراضياً) -->
+    <div id="addQuizSec" class="sub-panel">
         <div id="questionsContainer"></div>
         <button onclick="addQuestionField()" class="btn-primary btn-teal" style="margin-bottom: 15px; cursor: pointer;">➕ إضافة سؤال آخر</button>
         <br>
         <button onclick="saveStageQuiz()" class="btn-primary btn-purple" style="cursor: pointer;">نشر المسابقة كاملة</button>
+        <br><br>
+        <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
     </div>
 
-    <!-- قسم حذف المسابقات -->
-    <div id="deleteQuizSec" class="sub-panel" style="display: none;"></div>
-
-    <!-- 3. قسم إضافة وخصم النقاط -->
-    <div id="addPointsSec" class="sub-panel" style="display: none;">
+    <!-- 3. قسم إضافة وخصم النقاط (مخفي افتراضياً) -->
+    <div id="addPointsSec" class="sub-panel">
         <h4>إضافة أو خصم نقاط</h4>
         <label>اختر الكشاف:</label><br>
         <select id="scoutSelect" class="input-field"></select><br>
@@ -206,8 +205,8 @@
         <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
     </div>
 
-    <!-- 4. قسم عرض الأعضاء -->
-    <div id="membersListSec" class="sub-panel table-container" style="display: none;">
+    <!-- 4. قسم عرض الأعضاء (مخفي افتراضياً) -->
+    <div id="membersListSec" class="sub-panel table-container">
         <h4>📋 دفتر سجل الأعضاء المسجلين</h4>
         <table style="width: 100%; margin-top: 10px;">
             <thead>
@@ -234,6 +233,11 @@
         <br>
         <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
     </div>
+
+    <div id="stageFooterButtons" style="text-align: center; margin-top: 15px;">
+        <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%; padding: 12px;">🔙 الرجوع للقائمة الرئيسية</button>
+    </div>
+</div>
 
     <div id="stageFooterButtons" style="text-align: center; margin-top: 15px;">
         <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%; padding: 12px;">🔙 الرجوع للقائمة الرئيسية</button>
