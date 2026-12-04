@@ -156,8 +156,73 @@ function openPublishModalFromMenu() {
     openPublishModal(); // الدالة الأصلية لفتح نافذة اختيار الصور والنشر
 }
 
-// فتح نافذة إدارة وحذف المحتويات من داخل القائمة الفرعية وإغلاق القائمة
-function openManageContentsModalFromMenu() {
-    closeContentsAdminMenu();
-    openManageContentsModal(); // الدالة الأصلية لعرض قائمة المحتويات مع زر الحذف
+// ================= نظام إدارة وحذف المحتويات المنشورة =================
+
+// فتح نافذة إدارة وحذف المحتويات
+function openManageContentsModal() {
+    let modal = document.getElementById('manageContentsModal');
+    if (modal) {
+        modal.style.display = 'flex';
+        renderManageContentsList();
+    }
+}
+
+// إغلاق نافذة إدارة المحتويات
+function closeManageContentsModal() {
+    let modal = document.getElementById('manageContentsModal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// عرض قائمة المحتويات المنشورة مع التاريخ وزر الحذف
+function renderManageContentsList() {
+    let container = document.getElementById('manageContentsList');
+    if (!container) return;
+
+    let mediaContents = JSON.parse(localStorage.getItem('mediaContents')) || [];
+    container.innerHTML = "";
+
+    if (mediaContents.length === 0) {
+        container.innerHTML = "<p style='text-align:center; color:#ccc;'>لا توجد أي محتويات منشورة حالياً.</p>";
+        return;
+    }
+
+    mediaContents.forEach((item) => {
+        let publishDate = new Date(item.id).toLocaleString('ar-EG', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        let itemCard = document.createElement('div');
+        itemCard.style.cssText = "display: flex; align-items: center; justify-content: space-between; background: white; color: #333; padding: 10px 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);";
+
+        itemCard.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="${item.url}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd;">
+                <div>
+                    <h4 style="margin: 0 0 5px 0; color: #1565c0; font-size: 15px;">${item.title}</h4>
+                    <p style="margin: 0; font-size: 12px; color: #666;">📅 ${publishDate} | 🎯 القطاع: ${item.targetStage}</p>
+                </div>
+            </div>
+            <button onclick="deletePublishedContent(${item.id})" style="background: #d32f2f; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-weight: bold;">🗑️ حذف</button>
+        `;
+
+        container.appendChild(itemCard);
+    });
+}
+
+// دالة حذف عنصر معين بناءً على الـ ID الخاص به
+function deletePublishedContent(id) {
+    if (confirm("⚠️ هل أنت متأكد من رغبتك في حذف هذا المحتوى؟")) {
+        let mediaContents = JSON.parse(localStorage.getItem('mediaContents')) || [];
+        mediaContents = mediaContents.filter(item => item.id !== id);
+        
+        localStorage.setItem('mediaContents', JSON.stringify(mediaContents));
+        renderManageContentsList();
+        alert("✅ تم الحذف بنجاح!");
+    }
 }
