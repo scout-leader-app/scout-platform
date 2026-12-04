@@ -138,36 +138,48 @@
     </div>
 
     <!-- 4. لوحة تحكم القطاع -->
-<div id="stageControlBox" class="box-card" style="display: none; background-color: #f1f8e9;">
-    <h3 id="stageTitle" style="text-align: center; color: #2e7d32; margin-bottom: 20px;"></h3>
-    
-    <!-- شبكة أزرار لوحة تحكم القطاع -->
-    <div id="stageMainButtons" class="admin-grid-menu">
-        <button onclick="showAdminSection('addMember')" class="admin-grid-btn" style="border-top: 4px solid #00796b;">
-            <span class="icon">👤</span>
-            <span class="text">إضافة عضو</span>
-        </button>
+    <div id="stageControlBox" class="box-card" style="display: none; background-color: #f1f8e9;">
+        <h3 id="stageTitle" style="text-align: center; color: #2e7d32; margin-bottom: 20px;"></h3>
+        
+        <!-- شبكة أزرار لوحة تحكم القطاع -->
+        <div id="stageMainButtons" class="admin-grid-menu">
+            <button onclick="showAdminSection('addMember')" class="admin-grid-btn" style="border-top: 4px solid #00796b;">
+                <span class="icon">👤</span>
+                <span class="text">إضافة عضو</span>
+            </button>
 
-        <button onclick="openQuizManagementMenu()" class="admin-grid-btn" style="border-top: 4px solid #6a1b9a;">
-            <span class="icon">🧩</span>
-            <span class="text">إدارة المسابقات</span>
-        </button>
+            <button onclick="openQuizManagementMenu()" class="admin-grid-btn" style="border-top: 4px solid #6a1b9a;">
+                <span class="icon">🧩</span>
+                <span class="text">إدارة المسابقات</span>
+            </button>
 
-        <button onclick="showAdminSection('addPoints')" class="admin-grid-btn" style="border-top: 4px solid #f57c00;">
-            <span class="icon">⭐</span>
-            <span class="text">إضافة وخصم نقاط</span>
-        </button>
+            <button onclick="showAdminSection('addPoints')" class="admin-grid-btn" style="border-top: 4px solid #f57c00;">
+                <span class="icon">⭐</span>
+                <span class="text">إضافة وخصم نقاط</span>
+            </button>
 
-        <button onclick="showAdminSection('membersList')" class="admin-grid-btn" style="border-top: 4px solid #d81b60;">
-            <span class="icon">📋</span>
-            <span class="text">قائمة الأعضاء وحذفهم</span>
-        </button>
+            <button onclick="showAdminSection('membersList')" class="admin-grid-btn" style="border-top: 4px solid #d81b60;">
+                <span class="icon">📋</span>
+                <span class="text">قائمة الأعضاء وحذفهم</span>
+            </button>
 
-        <button onclick="toggleLeaderboardMenu()" class="admin-grid-btn" style="border-top: 4px solid #ff9800; grid-column: span 2;">
-            <span class="icon">📊</span>
-            <span class="text">معرفة نقاط الأعضاء</span>
-        </button>
-    </div>
+            <button onclick="toggleLeaderboardMenu()" class="admin-grid-btn" style="border-top: 4px solid #ff9800; grid-column: span 2;">
+                <span class="icon">📊</span>
+                <span class="text">معرفة نقاط الأعضاء</span>
+            </button>
+        </div>
+
+        <!-- الأقسام الفرعية (مخفية افتراضياً) -->
+        <div id="addMemberSec" class="sub-panel">...</div>
+        <div id="addQuizSec" class="sub-panel">...</div>
+        <div id="addPointsSec" class="sub-panel">...</div>
+        <div id="membersListSec" class="sub-panel table-container">...</div>
+
+        <!-- زر الرجوع أصبح هنا حصرياً داخل لوحة تحكم القطاع -->
+        <div id="stageFooterButtons" style="text-align: center; margin-top: 20px;">
+            <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%; padding: 12px;">🔙 الرجوع للقائمة الرئيسية</button>
+        </div>
+    </div> <!-- نهاية صندوق لوحة القطاع الصحيحة -->
 
     <!-- 1. قسم إضافة عضو (مخفي افتراضياً) -->
     <div id="addMemberSec" class="sub-panel">
