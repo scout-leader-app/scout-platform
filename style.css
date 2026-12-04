@@ -249,3 +249,42 @@ td {
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     padding: 20px;
 }
+
+/* تنسيق موحد واحترافي لكافة الأزرار الأساسية في المنصة */
+.btn-primary {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    opacity: 0.95;
+}
+
+/* الألوان الاحترافية للأزرار المختلفة */
+.btn-blue { background-color: #0288d1; }
+.btn-purple { background-color: #6a1b9a; }
+.btn-teal { background-color: #00796b; }
+.btn-pink { background-color: #d81b60; }
+.btn-orange { background-color: #f57c00; }
+.btn-grey { background-color: #757575; }
+.btn-danger { background-color: #d32f2f; }
+
+.btn-full {
+    width: 100%;
+    margin-bottom: 8px;
+}
