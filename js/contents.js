@@ -16,6 +16,8 @@ function previewSelectedImages(event) {
     let previewContainer = document.getElementById('imagePreviewContainer');
     let previewList = document.getElementById('previewList');
     
+    if (!previewContainer || !previewList) return;
+    
     previewList.innerHTML = ""; // مسح المعاينة القديمة
 
     if (files.length > 0) {
@@ -85,8 +87,10 @@ function publishNewContent() {
                 
                 titleElement.value = "";
                 fileInput.value = "";
-                document.getElementById('imagePreviewContainer').style.display = 'none';
-                document.getElementById('previewList').innerHTML = "";
+                let previewContainer = document.getElementById('imagePreviewContainer');
+                let previewList = document.getElementById('previewList');
+                if (previewContainer) previewContainer.style.display = 'none';
+                if (previewList) previewList.innerHTML = "";
                 closePublishModal();
             }
         };
