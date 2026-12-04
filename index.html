@@ -75,33 +75,34 @@
     </div>
 
     <!-- 3. الشاشة الرئيسية للقائد العام (الليدر) -->
-    <div id="adminMainPanel" class="box-card" style="display: none; text-align: center; background-color: #e3f2fd;">
-        <h2>👑 لوحة القائد العام (الليدر)</h2>
-        
-        <button onclick="toggleGlobalQuizForm()" class="btn-primary btn-purple btn-full" style="margin-bottom: 10px;">➕ إضافة مسابقة عامة</button>
-        <button onclick="showQuizTrackingPanel()" class="btn-primary btn-full" style="background-color: #0288d1; margin-bottom: 10px;">📊 متابعة حلول المسابقات</button>
-        
-        <!-- زر النشر الثابت في مكانه الصحيح داخل اللوحة -->
-       <button onclick="openContentsAdminMenu()" class="btn-primary" style="background:#1b5e20; width: 100%; margin-bottom: 15px;">📥 إدارة ونشر المحتويات والملفات</button>
+ <div id="adminMainPanel" style="display: none; padding: 20px;">
+    <h2>👑 لوحة القائد العام (الليدر)</h2>
+    
+    <!-- 🟢 اجعل هذا الزر ثابتاً هنا ولن يختفي أبداً لأنه خارج دوال التحديث -->
+    <button onclick="openContentsAdminMenu()" class="btn-primary" style="background:#1b5e20; width: 100%; margin-bottom: 15px;">📥 إدارة ونشر المحتويات والملفات</button>
 
-        <!-- قسم متابعة المسابقات (مخفي في البداية) -->
+    <button onclick="toggleGlobalQuizForm()" class="btn-primary btn-purple btn-full" style="margin-bottom: 10px;">➕ إضافة مسابقة عامة</button>
+    
+    <button onclick="showQuizTrackingPanel()" class="btn-primary btn-full" style="background-color: #0288d1; margin-bottom: 15px;">📊 متابعة حلول المسابقات</button>
+
+    <p>اختر لوحة التحكم الخاصة بالقطاع:</p>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button onclick="openStageControl('ابتدائي')" class="btn-primary btn-blue">قطاع الابتدائي 🎒</button>
+        <button onclick="openStageControl('إعدادي')" class="btn-primary btn-blue">قطاع الإعدادي 📘</button>
+        <button onclick="openStageControl('ثانوي')" class="btn-primary btn-blue">قطاع الثانوي 🎓</button>
+        <button onclick="openStageControl('جامعي')" class="btn-primary btn-blue">قطاع الجامعي 🏛️</button>
+    </div>
+</div>
+
+            <!-- قسم متابعة المسابقات (مخفي في البداية) -->
     <div id="quizTrackingSection" class="sub-panel" style="display: none; background: white; padding: 20px; border-radius: 8px; text-align: right; margin-top: 15px;">
         <h3 style="color: #0288d1; margin-top: 0;">📊 تقرير متابعة حل المسابقات</h3>
         <div id="quizTrackingContent"></div>
         <br>
         <button onclick="hideQuizTrackingPanel()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
     </div>
-        
-        <p>اختر لوحة التحكم الخاصة بالقطاع:</p>
-
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button onclick="openStageControl('ابتدائي')" class="btn-primary btn-blue">قطاع الابتدائي 🎒</button>
-            <button onclick="openStageControl('إعدادي')" class="btn-primary btn-blue">قطاع الإعدادي 📘</button>
-            <button onclick="openStageControl('ثانوي')" class="btn-primary btn-blue">قطاع الثانوي 🎓</button>
-            <button onclick="openStageControl('جامعي')" class="btn-primary btn-blue">قطاع الجامعي 🏛️</button>
-        </div>
-    </div>
-
+    
     <!-- قائمة إضافة مسابقة عامة المتكاملة -->
     <div id="globalQuizBox" class="box-card" style="display: none; background-color: #e3f2fd; text-align: right; width: 450px; max-width: 95%;">
         <h3 style="text-align: center; color: #1565c0;">➕ إضافة مسابقة عامة جديدة</h3>
