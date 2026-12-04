@@ -8,7 +8,9 @@ const STAGE_CODES = {
 
 let currentActiveStage = "";
 let isSuperAdmin = false;
-let loggedInScout = null;
+
+// استرجاع الكشاف المسجل دخوله من التخزين المحلي إن وجد لضمان استمراريته
+let loggedInScout = JSON.parse(localStorage.getItem('loggedInScout')) || null;
 
 const defaultScouts = [
     { name: "أحمد علي محمد", phone: "01012345678", confessor: "أبونا بولس", code: "S101", stage: "ابتدائي", points: 150 },
@@ -68,6 +70,8 @@ function login() {
 
     if (foundScout) {
         loggedInScout = foundScout;
+        localStorage.setItem('loggedInScout', JSON.stringify(foundScout)); // حفظ الكشاف في التخزين المحلي
+        
         document.getElementById('loginBox').style.display = 'none';
         document.getElementById('displayName').innerText = foundScout.name;
         document.getElementById('displayStage').innerText = foundScout.stage;
@@ -75,7 +79,6 @@ function login() {
         document.getElementById('profileDashboard').style.display = 'block';
         document.getElementById('topLogoutBtn').style.display = 'block';
         
-        // تأمين استدعاء الدالة لمنع أي توقف فجائي
         if (typeof backToScoutMenu === 'function') {
             backToScoutMenu();
         }
@@ -96,9 +99,9 @@ function closeLogoutModal() {
 function confirmLogout() {
     closeLogoutModal();
     loggedInScout = null;
+    localStorage.removeItem('loggedInScout'); // مسح بيانات الكشاف عند تسجيل الخروج
     isSuperAdmin = false;
     
-    // إخفاء جميع اللوحات وإظهار صندوق تسجيل الدخول فقط
     let adminMain = document.getElementById('adminMainPanel');
     if (adminMain) adminMain.style.display = 'none';
 
@@ -114,7 +117,6 @@ function confirmLogout() {
     let loginBox = document.getElementById('loginBox');
     if (loginBox) loginBox.style.display = 'block';
 
-    // تفريغ حقول الإدخال
     let sName = document.getElementById('scoutName');
     if (sName) sName.value = "";
 
@@ -125,7 +127,6 @@ function confirmLogout() {
     if (sCode) sCode.value = "";
 }
 
-// دالة أمان إضافية لضمان عمل قائمة الكشاف بسلاسة
 function backToScoutMenu() {
     let mainSubMenu = document.getElementById('scoutMainMenu');
     if (mainSubMenu) mainSubMenu.style.display = 'flex';
