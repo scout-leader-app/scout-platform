@@ -2,15 +2,15 @@ function showQuizTrackingPanel() {
     let globalQuizzes = JSON.parse(localStorage.getItem('globalQuizzes') || '[]');
     let scouts = typeof scoutsData !== 'undefined' ? scoutsData : JSON.parse(localStorage.getItem('scoutsData') || '[]');
 
-    let contentContainer = document.getElementById('quizTrackingContent');
-    let trackingSection = document.getElementById('quizTrackingSection');
+    let contentContainer = document.getElementById('quizTrackingModalContent');
+    let trackingModal = document.getElementById('quizTrackingModal');
     
-    if (!trackingSection || !contentContainer) return;
+    if (!trackingModal || !contentContainer) return;
 
     let html = "";
 
     if (globalQuizzes.length === 0) {
-        html = `<p>لا توجد مسابقات عامة حالياً للمتابعة.</p>`;
+        html = `<p style="text-align:center; color:#666; padding: 20px;">لا توجد مسابقات عامة حالياً للمتابعة.</p>`;
     } else {
         globalQuizzes.forEach((quiz, index) => {
             let targetScouts = scouts.filter(s => quiz.stage === "الكل" || s.stage === quiz.stage);
@@ -35,15 +35,12 @@ function showQuizTrackingPanel() {
     }
 
     contentContainer.innerHTML = html;
-
-    // إخفاء الأزرار الرئيسية في اللوحة وإظهار قسم المتابعة فقط
-    // (يمكنك هنا التحكم بعرض أو إخفاء عناصر اللوحة الرئيسية كما ترغب)
-    trackingSection.style.display = 'block';
+    trackingModal.style.display = 'flex'; // إظهار النافذة المنبثقة
 }
 
-function hideQuizTrackingPanel() {
-    let trackingSection = document.getElementById('quizTrackingSection');
-    if (trackingSection) {
-        trackingSection.style.display = 'none';
+function closeQuizTrackingModal() {
+    let trackingModal = document.getElementById('quizTrackingModal');
+    if (trackingModal) {
+        trackingModal.style.display = 'none'; // إخفاء النافذة المنبثقة
     }
 }
