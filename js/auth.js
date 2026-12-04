@@ -33,6 +33,8 @@ function login() {
     let inputCode = document.getElementById('scoutCode').value.trim().toUpperCase();
     let errorMsg = document.getElementById('errorMsg');
 
+    let notifBtn = document.getElementById('topNotificationBtn');
+
     if (inputCode === "") {
         errorMsg.innerHTML = "⚠️ يرجى كتابة الكود!";
         return;
@@ -43,6 +45,10 @@ function login() {
         document.getElementById('loginBox').style.display = 'none';
         document.getElementById('adminMainPanel').style.display = 'block';
         document.getElementById('topLogoutBtn').style.display = 'block';
+        
+        // إظهار زر الإشعارات العلوي للقائد العام
+        if (notifBtn) notifBtn.style.display = 'block';
+
         errorMsg.innerHTML = "";
         return;
     }
@@ -53,6 +59,10 @@ function login() {
         document.getElementById('loginBox').style.display = 'none';
         openStageControl(targetStage);
         document.getElementById('topLogoutBtn').style.display = 'block';
+        
+        // إظهار زر الإشعارات العلوي لقائد القطاع
+        if (notifBtn) notifBtn.style.display = 'block';
+
         errorMsg.innerHTML = "";
         return;
     }
@@ -78,6 +88,14 @@ function login() {
         document.getElementById('displayPoints').innerText = foundScout.points;
         document.getElementById('profileDashboard').style.display = 'block';
         document.getElementById('topLogoutBtn').style.display = 'block';
+        
+        // الكشاف العادي لا يظهر له زر إرسال الإشعارات
+        if (notifBtn) notifBtn.style.display = 'none';
+
+        // استدعاء دالة عرض إشعارات الكشاف الخاصة به إن وجدت
+        if (typeof renderMemberNotifications === 'function') {
+            renderMemberNotifications();
+        }
         
         if (typeof backToScoutMenu === 'function') {
             backToScoutMenu();
@@ -113,6 +131,10 @@ function confirmLogout() {
 
     let logoutBtn = document.getElementById('topLogoutBtn');
     if (logoutBtn) logoutBtn.style.display = 'none';
+
+    // إخفاء زر الإشعارات العلوي عند تسجيل الخروج
+    let notifBtn = document.getElementById('topNotificationBtn');
+    if (notifBtn) notifBtn.style.display = 'none';
 
     let loginBox = document.getElementById('loginBox');
     if (loginBox) loginBox.style.display = 'block';
