@@ -81,7 +81,7 @@
        <button onclick="toggleGlobalQuizForm()" class="btn-primary btn-purple btn-full" style="margin-bottom: 10px;">➕ إضافة مسابقة عامة</button>
        <button onclick="showQuizTrackingPanel()" class="btn-primary btn-full" style="background-color: #0288d1; margin-bottom: 10px;">📊 متابعة حلول المسابقات</button>
     
-       <!-- زر فتح القائمة الفرعية للمحتويات -->
+       <!-- زر فتح قائمة المحتويات الفرعية (التي تحتوي على زر النشر وزر إدارة المنشورات) -->
        <button onclick="openContentsAdminMenu()" class="btn-primary" style="background:#2e7d32; width: 100%; margin-bottom: 15px;">📢 إدارة ونشر المحتويات</button>
    
        <p>اختر لوحة التحكم الخاصة بالقطاع:</p>
@@ -223,36 +223,67 @@
         </div>
     </div>
 
-    <!-- نافذة نشر المحتويات للمشرف العام (تحتوي على حقل الملفات ومعاينة الصورة في مكانها الصحيح) -->
+    <!-- نافذة القائمة الفرعية للمحتويات (تضم زر النشر وزر إدارة المنشورات) -->
+    <div id="contentsAdminMenuModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9998; justify-content:center; align-items:center;">
+        <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:380px; text-align:center; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+            <button onclick="closeContentsAdminMenu()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
+            <h3 style="color: #1b5e20; margin-top:0; margin-bottom: 20px;">⚙️ لوحة تحكم المحتويات</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button onclick="openPublishModalFromMenu()" class="btn-primary" style="background:#2e7d32; width: 100%; padding: 12px; font-size: 16px;">📢 نشر صور ومحتويات جديدة</button>
+                <button onclick="openManageContentsModalFromMenu()" class="btn-primary" style="background:#d32f2f; width: 100%; padding: 12px; font-size: 16px;">🗑️ إدارة وحذف المحتويات المنشورة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة نشر المحتويات للمشرف العام -->
     <div id="publishModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
-        <div style="background:white; padding:25px; border-radius:10px; width:90%; max-width:450px; text-align:right; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+        <div style="background:white; padding:25px; border-radius:10px; width:90%; max-width:450px; text-align:right; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3); max-height:90vh; overflow-y:auto;">
             <button onclick="closePublishModal()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
             <h3 style="color: #1565c0; text-align: center; margin-top:0;">📢 نشر صور ومحتويات للتنزيل</h3>
             
-            <label style="font-weight: bold;">اسم الملف أو الصورة:</label>
-            <input type="text" id="contentTitle" placeholder="مثال: جدول الرحلة" style="width:100%; margin:5px 0 15px 0; padding:8px; border:1px solid #ccc; border-radius:5px;">
+            <label style="font-weight: bold; display:block; margin-bottom:5px;">اسم الملف أو الصورة:</label>
+            <input type="text" id="contentTitle" placeholder="مثال: جدول الرحلة" style="width:100%; margin:0 0 15px 0; padding:8px; border:1px solid #ccc; border-radius:5px;">
             
-            <label style="font-weight: bold;">اختر الصورة أو الملف من جهازك:</label>
-            <input type="file" id="contentFile" accept="image/*" onchange="previewSelectedImage(event)" style="width:100%; margin:5px 0 15px 0; padding:8px; border:1px solid #ccc; border-radius:5px; background: #f9f9f9;">
+            <label style="font-weight: bold; display:block; margin-bottom:5px;">اختر الصور أو الملفات من جهازك:</label>
+            <input type="file" id="contentFile" accept="image/*" multiple onchange="previewSelectedImages(event)" style="width:100%; margin:0 0 15px 0; padding:8px; border:1px solid #ccc; border-radius:5px; background: #f9f9f9;">
             
-            <!-- مكان معاينة الصورة (مخفي افتراضياً ولا يظهر إلا عند اختيار صورة) -->
-            <div id="imagePreviewContainer" style="text-align: center; margin-bottom: 15px; display: none;">
-                <p style="font-size: 13px; color: #666; margin-bottom: 5px;">معاينة الصورة:</p>
-                <img id="imagePreview" src="" alt="Preview" style="max-width: 100%; max-height: 150px; border-radius: 5px; border: 1px solid #ddd;">
+            <div id="imagePreviewContainer" style="text-align: center; margin-bottom: 15px; display: none; max-height: 160px; overflow-y: auto; border: 1px dashed #ccc; padding: 5px; border-radius: 5px;">
+                <p style="font-size: 13px; color: #666; margin-bottom: 5px;">معاينة الصور المختارة:</p>
+                <div id="previewList" style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;"></div>
             </div>
 
-            <label style="font-weight: bold;">الهدف (النشر إلى):</label>
-            <select id="contentTarget" style="width:100%; margin:5px 0 20px 0; padding:8px; border:1px solid #ccc; border-radius:5px;">
+            <label style="font-weight: bold; display:block; margin-bottom:5px;">الهدف (النشر إلى):</label>
+            <select id="contentTarget" style="width:100%; margin:0 0 20px 0; padding:8px; border:1px solid #ccc; border-radius:5px;">
                 <option value="ALL">🌐 نشر لكل القطاعات</option>
                 <option value="ابتدائي">قطاع ابتدائي فقط</option>
                 <option value="إعدادي">قطاع إعدادي فقط</option>
                 <option value="ثانوي">قطاع ثانوي فقط</option>
                 <option value="جامعي">قطاع جامعي فقط</option>
             </select>
+            
             <button onclick="publishNewContent()" style="background:#2e7d32; color:white; padding:10px; width:100%; border:none; border-radius:5px; cursor:pointer; font-weight: bold; font-size: 16px;">🚀 تأكيد النشر</button>
         </div>
     </div>
     
+    <!-- نافذة إدارة وحذف المحتويات المنشورة -->
+    <div id="manageContentsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; flex-direction:column; justify-content:center; align-items:center; color:white; overflow-y:auto; padding:20px;">
+        <button onclick="closeManageContentsModal()" style="position:absolute; top:20px; right:25px; background:red; color:white; border:none; font-size:20px; border-radius:50%; width:40px; height:40px; cursor:pointer;">✕</button>
+        <h2>📋 المحتويات المنشورة (إدارة وحذف)</h2>
+        <div id="manageContentsList" style="width:90%; max-width:600px; margin-top:20px; display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+
+    <!-- نافذة تقرير متابعة حل المسابقات -->
+    <div id="quizTrackingModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; flex-direction:column; justify-content:center; align-items:center; color:white; overflow-y:auto; padding:20px;">
+        <div style="background:white; color:#333; padding:25px; border-radius:12px; width:90%; max-width:600px; max-height:80vh; overflow-y:auto; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3); text-align:right;">
+            <button onclick="closeQuizTrackingModal()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
+            <h3 style="color: #0288d1; margin-top: 0; margin-bottom: 20px;">📊 تقرير متابعة حل المسابقات</h3>
+            <div id="quizTrackingModalContent"></div>
+            <br>
+            <button onclick="closeQuizTrackingModal()" class="btn-primary" style="background:#d32f2f; width:100%; padding:10px; margin-top:10px; border:none; border-radius:6px; color:white; font-weight:bold; cursor:pointer;">إغلاق النافذة</button>
+        </div>
+    </div>
+
     <!-- نافذة قائمة التنزيل للكشافة -->
     <div id="contentsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; flex-direction:column; justify-content:center; align-items:center; color:white; overflow-y:auto; padding:20px;">
         <button onclick="closeContentsModal()" style="position:absolute; top:20px; right:25px; background:red; color:white; border:none; font-size:20px; border-radius:50%; width:40px; height:40px; cursor:pointer;">✕</button>
@@ -266,7 +297,7 @@
             <h3 style="margin-top: 0; color: #333;">خيارات المسابقات</h3>
             <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
                 <button onclick="selectSolveQuiz()" class="btn-primary" style="padding: 10px; cursor: pointer;">حل المسابقة</button>
-                <button onclick="selectQuizResults()" style="padding: 10px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 5px;">نتائج حل المسابقة</button>
+                <button onclick="selectQuizResults()" class="btn-primary" style="padding: 10px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 5px;">نتائج حل المسابقة</button>
             </div>
             <button onclick="closeQuizMenu()" style="margin-top: 15px; background: #ff4d4d; color: white; border: none; padding: 6px 15px; border-radius: 5px; cursor: pointer;">إغلاق</button>
         </div>
