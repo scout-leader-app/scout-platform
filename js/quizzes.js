@@ -64,13 +64,20 @@ function selectSolveQuiz() {
     let allQuizzes = [...regularQuizzes, ...globalQuizzes];
 
     // استثناء المسابقات التي تم حلها مسبقاً من قِبل الكشاف
-    let solvedIds = loggedInScout.solvedQuizzes || [];
-    let availableQuizzes = allQuizzes.filter(q => !solvedIds.includes(q.id));
-
-    if (availableQuizzes.length === 0) {
-        quizzesList.innerHTML = `<p style="text-align: center; color: #666; padding: 15px;">لا توجد مسابقات جديدة متاحة حالياً.</p>`;
+       if (!loggedInScout) {
+        quizzesList.textContent = "يرجى تسجيل الدخول أولاً.";
         return;
     }
+
+    const solvedIds = Array.isArray(loggedInScout.solvedQuizzes)
+        ? loggedInScout.solvedQuizzes
+        : [];
+
+    const availableQuizzes = allQuizzes.filter(quiz =>
+        quiz &&
+        (quiz.stage === "الكل" || quiz.stage === loggedInScout.stage) &&
+        !solvedIds.includes(quiz.id)
+    );
 
     // عكس الترتيب ليظهر الجديد من الأعلى
     availableQuizzes.reverse().forEach((quiz, index) => {
