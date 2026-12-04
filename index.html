@@ -83,7 +83,15 @@
         
         <!-- زر النشر الثابت في مكانه الصحيح داخل اللوحة -->
        <button onclick="openContentsAdminMenu()" class="btn-primary" style="background:#1b5e20; width: 100%; margin-bottom: 15px;">📥 إدارة ونشر المحتويات والملفات</button>
-       
+
+        <!-- قسم متابعة المسابقات (مخفي في البداية) -->
+    <div id="quizTrackingSection" class="sub-panel" style="display: none; background: white; padding: 20px; border-radius: 8px; text-align: right; margin-top: 15px;">
+        <h3 style="color: #0288d1; margin-top: 0;">📊 تقرير متابعة حل المسابقات</h3>
+        <div id="quizTrackingContent"></div>
+        <br>
+        <button onclick="hideQuizTrackingPanel()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
+    </div>
+        
         <p>اختر لوحة التحكم الخاصة بالقطاع:</p>
 
         <div style="display: flex; flex-direction: column; gap: 10px;">
