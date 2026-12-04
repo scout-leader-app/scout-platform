@@ -34,6 +34,7 @@ function login() {
     let errorMsg = document.getElementById('errorMsg');
 
     let notifBtn = document.getElementById('topNotificationBtn');
+    let bellBtn = document.getElementById('bellNotificationBtn');
 
     if (inputCode === "") {
         errorMsg.innerHTML = "⚠️ يرجى كتابة الكود!";
@@ -48,6 +49,8 @@ function login() {
         
         // إظهار زر الإشعارات العلوي للقائد العام
         if (notifBtn) notifBtn.style.display = 'block';
+        // إخفاء زر الجرس عن القائد العام (أو إظهاره بحسب رغبتك)
+        if (bellBtn) bellBtn.style.display = 'none';
 
         errorMsg.innerHTML = "";
         return;
@@ -62,6 +65,7 @@ function login() {
         
         // إظهار زر الإشعارات العلوي لقائد القطاع
         if (notifBtn) notifBtn.style.display = 'block';
+        if (bellBtn) bellBtn.style.display = 'none';
 
         errorMsg.innerHTML = "";
         return;
@@ -89,10 +93,16 @@ function login() {
         document.getElementById('profileDashboard').style.display = 'block';
         document.getElementById('topLogoutBtn').style.display = 'block';
         
-        // الكشاف العادي لا يظهر له زر إرسال الإشعارات
+        // الكشاف العادي لا يظهر له زر إرسال الإشعارات، ولكن يظهر له جرس الإشعارات
         if (notifBtn) notifBtn.style.display = 'none';
+        if (bellBtn) bellBtn.style.display = 'flex';
 
-        // استدعاء دالة عرض إشعارات الكشاف الخاصة به إن وجدت
+        // تحديث عداد الإشعارات الخاص بالجرس
+        if (typeof updateNotificationBadge === 'function') {
+            updateNotificationBadge();
+        }
+
+        // استدعاء دالة عرض إشعارات الكشاف القديمة إن وجدت
         if (typeof renderMemberNotifications === 'function') {
             renderMemberNotifications();
         }
@@ -132,9 +142,12 @@ function confirmLogout() {
     let logoutBtn = document.getElementById('topLogoutBtn');
     if (logoutBtn) logoutBtn.style.display = 'none';
 
-    // إخفاء زر الإشعارات العلوي عند تسجيل الخروج
+    // إخفاء الأزرار العلوية عند تسجيل الخروج
     let notifBtn = document.getElementById('topNotificationBtn');
     if (notifBtn) notifBtn.style.display = 'none';
+
+    let bellBtn = document.getElementById('bellNotificationBtn');
+    if (bellBtn) bellBtn.style.display = 'none';
 
     let loginBox = document.getElementById('loginBox');
     if (loginBox) loginBox.style.display = 'block';
