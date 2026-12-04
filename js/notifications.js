@@ -23,6 +23,13 @@ function handleNotificationTargetChange() {
     if (targetType === 'stage') {
         if (stageSelectDiv) stageSelectDiv.style.display = 'block';
         if (scoutSelectDiv) scoutSelectDiv.style.display = 'none';
+        
+        // عرض اسم القطاع الحالي تلقائياً للقائد
+        let stageNameSpan = document.getElementById('targetStageNameDisplay');
+        if (stageNameSpan) {
+            stageNameSpan.innerText = (typeof currentActiveStage !== 'undefined' && currentActiveStage) ? 
+                `قطاع (${currentActiveStage})` : "جميع القطاعات (للمشرف العام)";
+        }
     } else if (targetType === 'scout') {
         if (stageSelectDiv) stageSelectDiv.style.display = 'none';
         if (scoutSelectDiv) scoutSelectDiv.style.display = 'block';
@@ -32,7 +39,6 @@ function handleNotificationTargetChange() {
         if (scoutSelectDiv) scoutSelectDiv.style.display = 'none';
     }
 }
-
 // تعبئة قائمة الكشافة الخاصة بالقطاع أو لكل القطاعات
 function populateNotificationScouts() {
     let select = document.getElementById('notifScoutSelect');
