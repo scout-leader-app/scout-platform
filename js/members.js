@@ -26,26 +26,24 @@ function showAdminSection(secName) {
     const stageControlBox = document.getElementById('stageControlBox');
     if (!stageControlBox) return;
 
-    // إخفاء الأزرار الرئيسية وقائمة الترتيب عند فتح القسم
+    // 1. إخفاء الأزرار الرئيسية لشبكة الأزرار تماماً عند الضغط على أي زر
     const mainBtns = document.getElementById('stageMainButtons');
     if (mainBtns) mainBtns.style.display = 'none';
 
+    // 2. إخفاء أزرار الفوتر والترتيب
     const footerBtns = document.getElementById('stageFooterButtons');
     if (footerBtns) footerBtns.style.display = 'none';
 
     const leaderboard = document.getElementById('leaderboardSection');
     if (leaderboard) leaderboard.style.display = 'none';
 
-    const topLogout = document.getElementById('topLogoutBtn');
-    if (topLogout) topLogout.style.display = 'block';
-
-    // إخفاء كافة الأقسام أولاً
+    // 3. إخفاء جميع الأقسام الفرعية أولاً لمنع التداخل
     ['addMemberSec', 'addQuizSec', 'addPointsSec', 'membersListSec'].forEach(id => {
         let el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
 
-    // إظهار القسم المستهدف فقط بناءً على الضغط
+    // 4. إظهار القسم المستهدف فقط الذي ضغطت عليه
     if (secName === 'membersList') {
         stageControlBox.classList.add('large-box');
         renderMembersList(currentActiveStage);
