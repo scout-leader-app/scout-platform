@@ -139,150 +139,115 @@
 
     <!-- 4. لوحة تحكم القطاع -->
     <div id="stageControlBox" class="box-card" style="display: none; background-color: #f1f8e9;">
-        <h3 id="stageTitle" style="text-align: center; color: #2e7d32; margin-bottom: 20px;"></h3>
+        <h3 id="stageTitle" style="text-align: center;"></h3>
         
-        <!-- شبكة أزرار لوحة تحكم القطاع -->
-        <div id="stageMainButtons" class="admin-grid-menu">
-            <button onclick="showAdminSection('addMember')" class="admin-grid-btn" style="border-top: 4px solid #00796b;">
-                <span class="icon">👤</span>
-                <span class="text">إضافة عضو</span>
-            </button>
-
-            <button onclick="openQuizManagementMenu()" class="admin-grid-btn" style="border-top: 4px solid #6a1b9a;">
-                <span class="icon">🧩</span>
-                <span class="text">إدارة المسابقات</span>
-            </button>
-
-            <button onclick="showAdminSection('addPoints')" class="admin-grid-btn" style="border-top: 4px solid #f57c00;">
-                <span class="icon">⭐</span>
-                <span class="text">إضافة وخصم نقاط</span>
-            </button>
-
-            <button onclick="showAdminSection('membersList')" class="admin-grid-btn" style="border-top: 4px solid #d81b60;">
-                <span class="icon">📋</span>
-                <span class="text">قائمة الأعضاء وحذفهم</span>
-            </button>
-
-            <button onclick="toggleLeaderboardMenu()" class="admin-grid-btn" style="border-top: 4px solid #ff9800; grid-column: span 2;">
-                <span class="icon">📊</span>
-                <span class="text">معرفة نقاط الأعضاء</span>
-            </button>
+        <div id="stageMainButtons" class="admin-grid-btns">
+            <button onclick="showAdminSection('addMember')" class="btn-primary btn-teal">👤 إضافة عضو</button>
+            <button onclick="openQuizManagementMenu()" class="btn-primary btn-purple">🧩 إدارة المسابقات</button>
+            <button onclick="showAdminSection('addPoints')" class="btn-primary">⭐ إضافة وخصم نقاط</button>
+            <button onclick="showAdminSection('membersList')" class="btn-primary btn-pink">📋 قائمة الأعضاء وحذفهم</button>
         </div>
 
-        <!-- الأقسام الفرعية (مخفية افتراضياً) -->
-        <div id="addMemberSec" class="sub-panel">...</div>
-        <div id="addQuizSec" class="sub-panel">...</div>
-        <div id="addPointsSec" class="sub-panel">...</div>
-        <div id="membersListSec" class="sub-panel table-container">...</div>
-
-        <!-- زر الرجوع أصبح هنا حصرياً داخل لوحة تحكم القطاع -->
-        <div id="stageFooterButtons" style="text-align: center; margin-top: 20px;">
-            <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%; padding: 12px;">🔙 الرجوع للقائمة الرئيسية</button>
+        <!-- 1. قسم إضافة عضو -->
+        <div id="addMemberSec" class="sub-panel" style="display: none;">
+            <h4>إضافة كشاف جديد للقطاع</h4>
+            <input type="text" id="newScoutName" class="input-field" placeholder="الاسم الثلاثي..."><br>
+            <input type="text" id="newScoutPhone" class="input-field" placeholder="رقم الهاتف..."><br>
+            <input type="text" id="newScoutConfessor" class="input-field" placeholder="أب الاعتراف..."><br>
+            <input type="text" id="newScoutCode" class="input-field" placeholder="الكود الشخصي (مثال: S105)..."><br>
+            <button onclick="addNewScout()" class="btn-primary btn-teal">حفظ الكشاف</button>
+            <br><br>
+            <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
         </div>
-    </div> <!-- نهاية صندوق لوحة القطاع الصحيحة -->
 
-    <!-- 1. قسم إضافة عضو (مخفي افتراضياً) -->
-    <div id="addMemberSec" class="sub-panel">
-        <h4>إضافة كشاف جديد للقطاع</h4>
-        <input type="text" id="newScoutName" class="input-field" placeholder="الاسم الثلاثي..."><br>
-        <input type="text" id="newScoutPhone" class="input-field" placeholder="رقم الهاتف..."><br>
-        <input type="text" id="newScoutConfessor" class="input-field" placeholder="أب الاعتراف..."><br>
-        <input type="text" id="newScoutCode" class="input-field" placeholder="الكود الشخصي (مثال: S105)..."><br>
-        <button onclick="addNewScout()" class="btn-primary btn-teal">حفظ الكشاف</button>
-        <br><br>
-        <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
-    </div>
-
-    <!-- 2. قسم إضافة مسابقة (مخفي افتراضياً) -->
-    <div id="addQuizSec" class="sub-panel">
-        <div id="questionsContainer"></div>
-        <button onclick="addQuestionField()" class="btn-primary btn-teal" style="margin-bottom: 15px; cursor: pointer;">➕ إضافة سؤال آخر</button>
-        <br>
-        <button onclick="saveStageQuiz()" class="btn-primary btn-purple" style="cursor: pointer;">نشر المسابقة كاملة</button>
-        <br><br>
-        <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
-    </div>
-
-    <!-- 3. قسم إضافة وخصم النقاط (مخفي افتراضياً) -->
-    <div id="addPointsSec" class="sub-panel">
-        <h4>إضافة أو خصم نقاط</h4>
-        <label>اختر الكشاف:</label><br>
-        <select id="scoutSelect" class="input-field"></select><br>
-        <input type="number" id="addPointsInput" class="input-field" placeholder="عدد النقاط..."><br>
-        <div style="display: flex; gap: 10px; justify-content: center;">
-            <button onclick="modifyPoints('add')" class="btn-primary">إضافة نقاط ➕</button>
-            <button onclick="modifyPoints('deduct')" class="btn-primary btn-danger">خصم نقاط ➖</button>
+        <!-- 2. قسم إضافة مسابقة -->
+        <div id="addQuizSec" class="sub-panel" style="display: none;">
+            <div id="questionsContainer"></div>
+            <button onclick="addQuestionField()" class="btn-primary btn-teal" style="margin-bottom: 15px; cursor: pointer;">➕ إضافة سؤال آخر</button>
+            <br>
+            <button onclick="saveStageQuiz()" class="btn-primary btn-purple" style="cursor: pointer;">نشر المسابقة كاملة</button>
         </div>
-        <br>
-        <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
-    </div>
 
-    <!-- 4. قسم عرض الأعضاء (مخفي افتراضياً) -->
-    <div id="membersListSec" class="sub-panel table-container">
-        <h4>📋 دفتر سجل الأعضاء المسجلين</h4>
-        <table style="width: 100%; margin-top: 10px;">
-            <thead>
-                <tr>
-                    <th>م</th>
-                    <th>الاسم الثلاثي</th>
-                    <th>رقم الهاتف</th>
-                    <th>أب الاعتراف</th>
-                    <th>الكود</th>
-                    <th>إجراء</th>
-                </tr>
-            </thead>
-            <tbody id="membersTableBody"></tbody>
-        </table>
-        
-        <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; border: 1px solid #ddd; text-align: center;">
-            <p style="margin-bottom: 10px; font-weight: bold; color: #333;">إدارة الأعضاء المسجلين:</p>
-            <div style="display: flex; justify-content: space-around; gap: 10px;">
-                <button onclick="enableBottomEditMode()" class="btn-primary" style="background-color: #ff9800; flex: 1;">تعديل بيانات عضو ✏️</button>
-                <button onclick="enableBottomDeleteMode()" class="btn-primary btn-danger" style="flex: 1;">حذف عضو ❌</button>
+        <!-- قسم حذف المسابقات -->
+        <div id="deleteQuizSec" class="sub-panel" style="display: none;"></div>
+
+        <!-- 3. قسم إضافة وخصم النقاط -->
+        <div id="addPointsSec" class="sub-panel" style="display: none;">
+            <h4>إضافة أو خصم نقاط</h4>
+            <label>اختر الكشاف:</label><br>
+            <select id="scoutSelect" class="input-field"></select><br>
+            <input type="number" id="addPointsInput" class="input-field" placeholder="عدد النقاط..."><br>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="modifyPoints('add')" class="btn-primary">إضافة نقاط ➕</button>
+                <button onclick="modifyPoints('deduct')" class="btn-primary btn-danger">خصم نقاط ➖</button>
+            </div>
+            <br>
+            <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
+        </div>
+
+        <!-- 4. قسم عرض الأعضاء -->
+        <div id="membersListSec" class="sub-panel table-container" style="display: none;">
+            <h4>📋 دفتر سجل الأعضاء المسجلين</h4>
+            <table style="width: 100%; margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>م</th>
+                        <th>الاسم الثلاثي</th>
+                        <th>رقم الهاتف</th>
+                        <th>أب الاعتراف</th>
+                        <th>الكود</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="membersTableBody"></tbody>
+            </table>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; border: 1px solid #ddd; text-align: center;">
+                <p style="margin-bottom: 10px; font-weight: bold; color: #333;">إدارة الأعضاء المسجلين:</p>
+                <div style="display: flex; justify-content: space-around; gap: 10px;">
+                    <button onclick="enableBottomEditMode()" class="btn-primary" style="background-color: #ff9800; flex: 1;">تعديل بيانات عضو ✏️</button>
+                    <button onclick="enableBottomDeleteMode()" class="btn-primary btn-danger" style="flex: 1;">حذف عضو ❌</button>
+                </div>
+            </div>
+
+            <br>
+            <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
+        </div>
+
+        <div id="stageFooterButtons" style="text-align: center; margin-top: 15px;">
+            <button onclick="toggleLeaderboardMenu()" class="btn-primary btn-orange">📊 معرفة نقاط الأعضاء</button>
+            <br><br>
+            <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
+        </div>
+
+        <div id="leaderboardMenuSelection" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 350px; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000; text-align: center;">
+            <p style="margin-bottom: 15px; font-weight: bold; color: #333;">اختر نطاق عرض النقاط:</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button id="globalLeaderboardBtn" onclick="showGlobalLeaderboard()" class="btn-primary btn-purple" style="display: none; width: 100%;">🌐 النقاط العامة لجميع القطاعات</button>
+                <button onclick="showStageLeaderboard()" class="btn-primary btn-blue" style="width: 100%;">📍 نقاط القطاع الحالي فقط</button>
+                <button onclick="toggleLeaderboardMenu()" class="btn-primary btn-grey" style="width: 100%; margin-top: 5px;">❌ إغلاق</button>
             </div>
         </div>
 
-        <br>
-        <button onclick="hideAllAdminSections()" class="btn-primary btn-grey">🔙 رجوع</button>
-    </div>
-
-    <div id="stageFooterButtons" style="text-align: center; margin-top: 15px;">
-        <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%; padding: 12px;">🔙 الرجوع للقائمة الرئيسية</button>
-    </div>
-</div>
-
-    <div id="stageFooterButtons" style="text-align: center; margin-top: 15px;">
-        <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%; padding: 12px;">🔙 الرجوع للقائمة الرئيسية</button>
-    </div>
-
-    <div id="leaderboardMenuSelection" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 350px; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000; text-align: center;">
-        <p style="margin-bottom: 15px; font-weight: bold; color: #333;">اختر نطاق عرض النقاط:</p>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button id="globalLeaderboardBtn" onclick="showGlobalLeaderboard()" class="btn-primary btn-purple" style="display: none; width: 100%;">🌐 النقاط العامة لجميع القطاعات</button>
-            <button onclick="showStageLeaderboard()" class="btn-primary btn-blue" style="width: 100%;">📍 نقاط القطاع الحالي فقط</button>
-            <button onclick="toggleLeaderboardMenu()" class="btn-primary btn-grey" style="width: 100%; margin-top: 5px;">❌ إغلاق</button>
+        <div id="leaderboardSection" style="display: none; margin-top: 20px;">
+            <hr>
+            <h4 id="leaderboardTitle" style="text-align: center;">🏆 جدول الترتيب 🏆</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الترتيب</th>
+                        <th>الاسم</th>
+                        <th>القطاع</th>
+                        <th>النقاط</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody"></tbody>
+            </table>
+            <br>
+            <button onclick="hideLeaderboard()" class="btn-primary btn-grey">🔙 إخفاء الترتيب</button>
         </div>
     </div>
-
-    <div id="leaderboardSection" style="display: none; margin-top: 20px;">
-        <hr>
-        <h4 id="leaderboardTitle" style="text-align: center;">🏆 جدول الترتيب 🏆</h4>
-        <table>
-            <thead>
-                <tr>
-                    <th>الترتيب</th>
-                    <th>الاسم</th>
-                    <th>القطاع</th>
-                    <th>النقاط</th>
-                </tr>
-            </thead>
-            <tbody id="leaderboardBody"></tbody>
-        </table>
-        <br>
-        <button onclick="hideLeaderboard()" class="btn-primary btn-grey">🔙 إخفاء الترتيب</button>
-    </div>
-</div>
-
+    
     <!-- نافذة القائمة الفرعية للمحتويات (تضم زر النشر وزر إدارة المنشورات) -->
     <div id="contentsAdminMenuModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9998; justify-content:center; align-items:center;">
         <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:380px; text-align:center; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
