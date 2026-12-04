@@ -11,10 +11,10 @@ function openStageControl(stageName) {
     let topLogoutBtn = document.getElementById('topLogoutBtn');
 
     if (isSuperAdmin) {
-        backBtn.style.display = 'inline-block';
+        if (backBtn) backBtn.style.display = 'inline-block';
         if (topLogoutBtn) topLogoutBtn.style.display = 'block';
     } else {
-        backBtn.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'none';
         if (topLogoutBtn) topLogoutBtn.style.display = 'block';
     }
 
@@ -26,6 +26,7 @@ function showAdminSection(secName) {
     const stageControlBox = document.getElementById('stageControlBox');
     if (!stageControlBox) return;
 
+    // إخفاء الأزرار الرئيسية وقائمة الترتيب عند فتح القسم
     const mainBtns = document.getElementById('stageMainButtons');
     if (mainBtns) mainBtns.style.display = 'none';
 
@@ -38,26 +39,26 @@ function showAdminSection(secName) {
     const topLogout = document.getElementById('topLogoutBtn');
     if (topLogout) topLogout.style.display = 'block';
 
+    // إخفاء كافة الأقسام أولاً
     ['addMemberSec', 'addQuizSec', 'addPointsSec', 'membersListSec'].forEach(id => {
         let el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
 
+    // إظهار القسم المستهدف فقط بناءً على الضغط
     if (secName === 'membersList') {
         stageControlBox.classList.add('large-box');
         renderMembersList(currentActiveStage);
         let memSec = document.getElementById('membersListSec');
         if (memSec) memSec.style.display = 'block';
-    } else {
+    } else if (secName === 'addMember') {
         stageControlBox.classList.remove('large-box');
-        if (secName === 'addMember') {
-            let el = document.getElementById('addMemberSec');
-            if (el) el.style.display = 'block';
-        }
-        if (secName === 'addPoints') {
-            let el = document.getElementById('addPointsSec');
-            if (el) el.style.display = 'block';
-        }
+        let el = document.getElementById('addMemberSec');
+        if (el) el.style.display = 'block';
+    } else if (secName === 'addPoints') {
+        stageControlBox.classList.remove('large-box');
+        let el = document.getElementById('addPointsSec');
+        if (el) el.style.display = 'block';
     }
 }
 
@@ -67,11 +68,13 @@ function hideAllAdminSections() {
         stageControlBox.classList.remove('large-box');
     }
 
+    // إخفاء كافة الأقسام الفرعية تماماً من الشاشة
     ['addMemberSec', 'addQuizSec', 'addPointsSec', 'membersListSec'].forEach(id => {
         let el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
     
+    // إظهار الأزرار الرئيسية شبكياً من جديد
     let mainBtns = document.getElementById('stageMainButtons');
     if (mainBtns) mainBtns.style.display = 'flex';
 
@@ -98,16 +101,18 @@ function showStageLeaderboard() {
     const leaderboardSection = document.getElementById('leaderboardSection');
     const tbody = document.getElementById('leaderboardBody');
     
-    document.getElementById('stageMainButtons').style.display = 'none';
-    document.getElementById('stageFooterButtons').style.display = 'none';
+    let mainBtns = document.getElementById('stageMainButtons');
+    let footerBtns = document.getElementById('stageFooterButtons');
+    if (mainBtns) mainBtns.style.display = 'none';
+    if (footerBtns) footerBtns.style.display = 'none';
 
-    tbody.innerHTML = "";
+    if (tbody) tbody.innerHTML = "";
 
     let stageScouts = scoutsData.filter(s => s.stage === currentActiveStage);
     let sortedScouts = [...stageScouts].sort((a, b) => b.points - a.points);
 
     if (sortedScouts.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align: center;">لا يوجد كشافة في هذا القطاع حالياً</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="3" style="text-align: center;">لا يوجد كشافة في هذا القطاع حالياً</td></tr>`;
     } else {
         sortedScouts.forEach((scout, index) => {
             let row = `<tr>
@@ -115,16 +120,20 @@ function showStageLeaderboard() {
                 <td>${scout.name}</td>
                 <td>⭐ ${scout.points}</td>
             </tr>`;
-            tbody.innerHTML += row;
+            if (tbody) tbody.innerHTML += row;
         });
     }
-    leaderboardSection.style.display = 'block';
+    if (leaderboardSection) leaderboardSection.style.display = 'block';
 }
 
 function hideLeaderboard() {
-    document.getElementById('leaderboardSection').style.display = 'none';
-    document.getElementById('stageMainButtons').style.display = 'flex';
-    document.getElementById('stageFooterButtons').style.display = 'block';
+    let leaderboard = document.getElementById('leaderboardSection');
+    let mainBtns = document.getElementById('stageMainButtons');
+    let footerBtns = document.getElementById('stageFooterButtons');
+
+    if (leaderboard) leaderboard.style.display = 'none';
+    if (mainBtns) mainBtns.style.display = 'flex';
+    if (footerBtns) footerBtns.style.display = 'block';
 }
 
 function addNewScout() {
@@ -320,24 +329,3 @@ function enableBottomDeleteMode() {
         alert("⚠️ يرجى اختيار كشاف أولاً من القائمة لحذفه!");
     }
 }
-
-// دالة مساعدة لضمان إظهار الأزرار الرئيسية وإخفاء باقي الأقسام عند الرجوع
-function hideAllAdminSections() {
-    ['addMemberSec', 'addQuizSec', 'addPointsSec', 'membersListSec'].forEach(id => {
-        let el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-    });
-    
-    let mainBtns = document.getElementById('stageMainButtons');
-    if (mainBtns) mainBtns.style.display = 'flex';
-
-    let footerBtns = document.getElementById('stageFooterButtons');
-    if (footerBtns) footerBtns.style.display = 'block';
-
-    let leaderboard = document.getElementById('leaderboardSection');
-    if (leaderboard) leaderboard.style.display = 'none';
-
-    let topLogout = document.getElementById('topLogoutBtn');
-    if (topLogout) topLogout.style.display = 'block';
-}
-
