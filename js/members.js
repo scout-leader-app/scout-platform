@@ -11,10 +11,10 @@ function openStageControl(stageName) {
     let topLogoutBtn = document.getElementById('topLogoutBtn');
 
     if (isSuperAdmin) {
-        backBtn.style.display = 'inline-block';
+        if (backBtn) backBtn.style.display = 'inline-block';
         if (topLogoutBtn) topLogoutBtn.style.display = 'block';
     } else {
-        backBtn.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'none';
         if (topLogoutBtn) topLogoutBtn.style.display = 'block';
     }
 
@@ -40,23 +40,23 @@ function showAdminSection(secName) {
 
     ['addMemberSec', 'addQuizSec', 'addPointsSec', 'membersListSec'].forEach(id => {
         let el = document.getElementById(id);
-        if (el) el.style.display = 'none';
+        if (el) el.style.setProperty('display', 'none', 'important');
     });
 
     if (secName === 'membersList') {
         stageControlBox.classList.add('large-box');
         renderMembersList(currentActiveStage);
         let memSec = document.getElementById('membersListSec');
-        if (memSec) memSec.style.display = 'block';
+        if (memSec) memSec.style.setProperty('display', 'block', 'important');
     } else {
         stageControlBox.classList.remove('large-box');
         if (secName === 'addMember') {
             let el = document.getElementById('addMemberSec');
-            if (el) el.style.display = 'block';
+            if (el) el.style.setProperty('display', 'block', 'important');
         }
         if (secName === 'addPoints') {
             let el = document.getElementById('addPointsSec');
-            if (el) el.style.display = 'block';
+            if (el) el.style.setProperty('display', 'block', 'important');
         }
     }
 }
@@ -69,11 +69,13 @@ function hideAllAdminSections() {
 
     ['addMemberSec', 'addQuizSec', 'addPointsSec', 'membersListSec'].forEach(id => {
         let el = document.getElementById(id);
-        if (el) el.style.display = 'none';
+        if (el) el.style.setProperty('display', 'none', 'important');
     });
     
     let mainBtns = document.getElementById('stageMainButtons');
-    if (mainBtns) mainBtns.style.display = 'flex';
+    if (mainBtns) {
+        mainBtns.style.display = mainBtns.classList.contains('admin-grid-menu') ? 'grid' : 'flex';
+    }
 
     let footerBtns = document.getElementById('stageFooterButtons');
     if (footerBtns) footerBtns.style.display = 'block';
@@ -123,7 +125,10 @@ function showStageLeaderboard() {
 
 function hideLeaderboard() {
     document.getElementById('leaderboardSection').style.display = 'none';
-    document.getElementById('stageMainButtons').style.display = 'flex';
+    let mainBtns = document.getElementById('stageMainButtons');
+    if (mainBtns) {
+        mainBtns.style.display = mainBtns.classList.contains('admin-grid-menu') ? 'grid' : 'flex';
+    }
     document.getElementById('stageFooterButtons').style.display = 'block';
 }
 
@@ -319,24 +324,4 @@ function enableBottomDeleteMode() {
     } else {
         alert("⚠️ يرجى اختيار كشاف أولاً من القائمة لحذفه!");
     }
-}
-
-// دالة مساعدة لضمان إظهار الأزرار الرئيسية وإخفاء باقي الأقسام عند الرجوع
-function hideAllAdminSections() {
-    ['addMemberSec', 'addQuizSec', 'addPointsSec', 'membersListSec'].forEach(id => {
-        let el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-    });
-    
-    let mainBtns = document.getElementById('stageMainButtons');
-    if (mainBtns) mainBtns.style.display = 'flex';
-
-    let footerBtns = document.getElementById('stageFooterButtons');
-    if (footerBtns) footerBtns.style.display = 'block';
-
-    let leaderboard = document.getElementById('leaderboardSection');
-    if (leaderboard) leaderboard.style.display = 'none';
-
-    let topLogout = document.getElementById('topLogoutBtn');
-    if (topLogout) topLogout.style.display = 'block';
 }
