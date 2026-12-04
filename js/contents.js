@@ -12,33 +12,43 @@ function closePublishModal() {
 
 function publishNewContent() {
     let titleElement = document.getElementById('contentTitle');
-    let urlElement = document.getElementById('contentUrl');
+    let fileInput = document.getElementById('contentFile');
     let targetElement = document.getElementById('contentTarget');
 
-    if (!titleElement || !urlElement || !targetElement) return;
+    if (!titleElement || !fileInput || !targetElement) return;
 
     let title = titleElement.value.trim();
-    let url = urlElement.value.trim();
     let target = targetElement.value;
 
-    if (!title || !url) {
-        alert("⚠️ يرجى إدخال عنوان المحتوى ورابط الملف/الصورة!");
+    if (!title || fileInput.files.length === 0) {
+        alert("⚠️ يرجى إدخال عنوان المحتوى واختيار ملف أو صورة من جهازك!");
         return;
     }
 
-    let mediaContents = JSON.parse(localStorage.getItem('mediaContents')) || [];
-    mediaContents.push({
-        id: Date.now(),
-        title: title,
-        url: url,
-        targetStage: target
-    });
+    let file = fileInput.files[0];
+    let reader = new FileReader();
 
-    localStorage.setItem('mediaContents', JSON.stringify(mediaContents));
-    alert("✅ تم نشر المحتوى بنجاح!");
-    titleElement.value = "";
-    urlElement.value = "";
-    closePublishModal();
+    // قراءة الملف وتحويله إلى مسار بيانات رقمي (Data URL)
+    reader.onload = function(event) {
+        let fileDataUrl = event.target.result;
+
+        let mediaContents = JSON.parse(localStorage.getItem('mediaContents')) || [];
+        mediaContents.push({
+            id: Date.now(),
+            title: title,
+            url: fileDataUrl, // تخزين الملف المرفوع كبيانات داخل المتصفح
+            targetStage: target
+        });
+
+        localStorage.setItem('mediaContents', JSON.stringify(mediaContents));
+        alert("✅ تم نشر الملف بنجاح!");
+        
+        titleElement.value = "";
+        fileInput.value = "";
+        closePublishModal();
+    };
+
+    reader.readAsDataURL(file);
 }
 
 function openContentsModal() {
