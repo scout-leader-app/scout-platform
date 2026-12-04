@@ -10,6 +10,25 @@ function closePublishModal() {
     if (modal) modal.style.display = 'none';
 }
 
+// دالة لعرض معاينة الصورة فور اختيارها
+function previewSelectedImage(event) {
+    let file = event.target.files[0];
+    let previewContainer = document.getElementById('imagePreviewContainer');
+    let previewImage = document.getElementById('imagePreview');
+
+    if (file && file.type.startsWith('image/')) {
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            previewImage.src = e.target.result;
+            previewContainer.style.display = 'block'; // إظهار صندوق المعاينة
+        }
+        reader.readAsDataURL(file);
+    } else {
+        previewContainer.style.display = 'none'; // إخفاء المعاينة إذا لم تكن صورة
+    }
+}
+
+// تعديل دالة نشر المحتوى لتنظيف المعاينة بعد النشر
 function publishNewContent() {
     let titleElement = document.getElementById('contentTitle');
     let fileInput = document.getElementById('contentFile');
@@ -28,7 +47,6 @@ function publishNewContent() {
     let file = fileInput.files[0];
     let reader = new FileReader();
 
-    // قراءة الملف وتحويله إلى مسار بيانات رقمي (Data URL)
     reader.onload = function(event) {
         let fileDataUrl = event.target.result;
 
@@ -36,15 +54,17 @@ function publishNewContent() {
         mediaContents.push({
             id: Date.now(),
             title: title,
-            url: fileDataUrl, // تخزين الملف المرفوع كبيانات داخل المتصفح
+            url: fileDataUrl,
             targetStage: target
         });
 
         localStorage.setItem('mediaContents', JSON.stringify(mediaContents));
         alert("✅ تم نشر الملف بنجاح!");
         
+        // إعادة تعيين الحقول وإخفاء المعاينة
         titleElement.value = "";
         fileInput.value = "";
+        document.getElementById('imagePreviewContainer').style.display = 'none';
         closePublishModal();
     };
 
