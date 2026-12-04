@@ -11,6 +11,7 @@ function closePublishModal() {
 }
 
 // دالة لعرض معاينة الصورة فور اختيارها
+// دالة لعرض معاينة الصورة فور اختيارها
 function previewSelectedImage(event) {
     let file = event.target.files[0];
     let previewContainer = document.getElementById('imagePreviewContainer');
