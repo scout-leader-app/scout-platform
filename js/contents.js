@@ -100,6 +100,7 @@ function publishNewContent() {
         reader.readAsDataURL(file);
     }
 }
+
 function openContentsModal() {
     const listContainer = document.getElementById('contentsList');
     if (!listContainer) return;
@@ -153,7 +154,13 @@ function closeContentsAdminMenu() {
 // فتح نافذة النشر من داخل القائمة الفرعية وإغلاق القائمة
 function openPublishModalFromMenu() {
     closeContentsAdminMenu();
-    openPublishModal(); // الدالة الأصلية لفتح نافذة اختيار الصور والنشر
+    openPublishModal(); 
+}
+
+// فتح نافذة إدارة وحذف المحتويات من داخل القائمة الفرعية وإغلاق القائمة
+function openManageContentsModalFromMenu() {
+    closeContentsAdminMenu();
+    openManageContentsModal(); 
 }
 
 // ================= نظام إدارة وحذف المحتويات المنشورة =================
