@@ -82,7 +82,7 @@
         <button onclick="showQuizTrackingPanel()" class="btn-primary btn-full" style="background-color: #0288d1; margin-bottom: 10px;">📊 متابعة حلول المسابقات</button>
         
         <!-- زر النشر الثابت في مكانه الصحيح داخل اللوحة -->
-        <button onclick="openPublishModal()" class="btn-primary" style="background:#2e7d32; width: 100%; margin-bottom: 15px;">📢 نشر صور ومحتويات للتنزيل</button>
+       <button onclick="openContentsAdminMenu()" class="btn-primary" style="background:#1b5e20; width: 100%; margin-bottom: 15px;">📥 إدارة ونشر المحتويات والملفات</button>
        
         <p>اختر لوحة التحكم الخاصة بالقطاع:</p>
 
@@ -320,6 +320,26 @@
                 <button onclick="closeEditScoutModal()" class="btn-primary btn-grey" style="width: 48%;">إلغاء</button>
             </div>
         </div>
+    </div>
+
+    <!-- نافذة القائمة الفرعية (تحتوي على زرين: النشر وإدارة المنشورات) -->
+    <div id="contentsAdminMenuModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9998; justify-content:center; align-items:center;">
+        <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:380px; text-align:center; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+            <button onclick="closeContentsAdminMenu()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
+            <h3 style="color: #1b5e20; margin-top:0; margin-bottom: 20px;">⚙️ لوحة تحكم المحتويات</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button onclick="openPublishModalFromMenu()" class="btn-primary" style="background:#2e7d32; width: 100%; padding: 12px; font-size: 16px;">📢 نشر صور ومحتويات جديدة</button>
+                <button onclick="openManageContentsModalFromMenu()" class="btn-primary" style="background:#d32f2f; width: 100%; padding: 12px; font-size: 16px;">🗑️ إدارة وحذف المحتويات المنشورة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إدارة وحذف المحتويات المنشورة -->
+    <div id="manageContentsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; flex-direction:column; justify-content:center; align-items:center; color:white; overflow-y:auto; padding:20px;">
+        <button onclick="closeManageContentsModal()" style="position:absolute; top:20px; right:25px; background:red; color:white; border:none; font-size:20px; border-radius:50%; width:40px; height:40px; cursor:pointer;">✕</button>
+        <h2>📋 المحتويات المنشورة (إدارة وحذف)</h2>
+        <div id="manageContentsList" style="width:90%; max-width:600px; margin-top:20px; display:flex; flex-direction:column; gap:12px;"></div>
     </div>
     
     <!-- تشغيل ملف Service Worker لتفعيل خاصية تطبيق الويب (PWA) -->
