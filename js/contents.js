@@ -133,3 +133,31 @@ function closeContentsModal() {
     let modal = document.getElementById('contentsModal');
     if (modal) modal.style.display = 'none';
 }
+
+// فتح القائمة الفرعية الرئيسية للمحتويات
+function openContentsAdminMenu() {
+    let menuModal = document.getElementById('contentsAdminMenuModal');
+    if (menuModal) {
+        menuModal.style.display = 'flex';
+    }
+}
+
+// إغلاق القائمة الفرعية الرئيسية
+function closeContentsAdminMenu() {
+    let menuModal = document.getElementById('contentsAdminMenuModal');
+    if (menuModal) {
+        menuModal.style.display = 'none';
+    }
+}
+
+// فتح نافذة النشر من داخل القائمة الفرعية وإغلاق القائمة
+function openPublishModalFromMenu() {
+    closeContentsAdminMenu();
+    openPublishModal(); // الدالة الأصلية لفتح نافذة اختيار الصور والنشر
+}
+
+// فتح نافذة إدارة وحذف المحتويات من داخل القائمة الفرعية وإغلاق القائمة
+function openManageContentsModalFromMenu() {
+    closeContentsAdminMenu();
+    openManageContentsModal(); // الدالة الأصلية لعرض قائمة المحتويات مع زر الحذف
+}
