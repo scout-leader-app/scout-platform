@@ -98,7 +98,7 @@ function confirmLogout() {
     loggedInScout = null;
     isSuperAdmin = false;
     document.getElementById('adminMainPanel').style.display = 'block';
-    document.getElementById('adminPublishSection').style.display = 'block'; // 👈 أضف هذا السطر لإظهار الزر الثابت
+    document.getElementById('adminPublishSection').style.display = 'block'; // 👈 أضف هذا السطر هنا
     document.getElementById('profileDashboard').style.display = 'none';
     document.getElementById('adminMainPanel').style.display = 'none';
     document.getElementById('stageControlBox').style.display = 'none';
@@ -107,6 +107,7 @@ function confirmLogout() {
     document.getElementById('scoutName').value = "";
     document.getElementById('scoutStage').value = "";
     document.getElementById('scoutCode').value = "";
+    document.getElementById('adminPublishSection').style.display = 'none'; // 👈 لإخفائه عند الخروج
 }
 
 // دالة أمان إضافية لضمان عمل قائمة الكشاف بسلاسة
