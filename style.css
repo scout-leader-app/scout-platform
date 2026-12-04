@@ -233,6 +233,11 @@ td {
     margin-top: 10px;
 }
 
+/* إخفاء كافة الأقسام الفرعية افتراضياً بشكل قاطع */
+.sub-panel {
+    display: none !important;
+}
+
 /* جعل قائمة اختيار النطاق تظهر كصندوق منبثق في منتصف الشاشة */
 #leaderboardMenuSelection {
     display: none;
