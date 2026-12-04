@@ -54,13 +54,14 @@ h1 {
     margin-bottom: 8px;
 }
 
-/* شبكة الأزرار الاحترافية المشابهة لمنصات التعليم (مثل شكل الأزرار المربعة المنسقة) */
+/* شبكة الأزرار الاحترافية المشابهة لمنصات التعليم (شكل الأزرار المربعة المنسقة) */
 .admin-grid-menu {
     display: grid;
     grid-template-columns: repeat(2, 1fr); /* عمودين بجانب بعضهما */
     gap: 12px;
     margin-top: 15px;
     margin-bottom: 15px;
+    width: 100%;
 }
 
 .admin-grid-btn {
@@ -79,6 +80,7 @@ h1 {
     gap: 8px;
     font-family: inherit;
     width: 100%;
+    box-sizing: border-box;
 }
 
 .admin-grid-btn:hover {
@@ -189,24 +191,6 @@ td {
     width: 100%;
 }
 
-/* اجعل الحاوية تعرض العناصر بشكل عمودي وبعرض كامل */
-#stageMainButtons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-}
-
-/* اجعل الأزرار تأخذ عرض الصندوق بالكامل */
-#stageMainButtons .btn-primary {
-    width: 100%;
-    text-align: center;
-    padding: 12px;
-    font-size: 16px;
-}
-
 #loginBox {
     padding: 15px 25px !important; /* تقليل الفراغ العلوي والسفلي للمربع ليصبح أقصر */
     margin-top: 10px !important;    /* تقليل المسافة من أعلى الشاشة إن وجدت */
@@ -235,7 +219,7 @@ td {
 
 /* إخفاء كافة الأقسام الفرعية افتراضياً بشكل قاطع */
 .sub-panel {
-    display: none !important;
+    display: none;
 }
 
 /* جعل قائمة اختيار النطاق تظهر كصندوق منبثق في منتصف الشاشة */
