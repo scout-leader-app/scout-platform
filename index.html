@@ -129,13 +129,29 @@
 
     <!-- 4. لوحة تحكم القطاع -->
     <div id="stageControlBox" class="box-card" style="display: none; background-color: #f1f8e9;">
-        <h3 id="stageTitle" style="text-align: center;"></h3>
+        <h3 id="stageTitle" style="text-align: center; color: #2e7d32; margin-bottom: 20px;"></h3>
         
-        <div id="stageMainButtons" class="admin-grid-btns">
-            <button onclick="showAdminSection('addMember')" class="btn-primary btn-teal">👤 إضافة عضو</button>
-            <button onclick="openQuizManagementMenu()" class="btn-primary btn-purple">🧩 إدارة المسابقات</button>
-            <button onclick="showAdminSection('addPoints')" class="btn-primary">⭐ إضافة وخصم نقاط</button>
-            <button onclick="showAdminSection('membersList')" class="btn-primary btn-pink">📋 قائمة الأعضاء وحذفهم</button>
+        <!-- شبكة أزرار لوحة تحكم القطاع الاحترافية -->
+        <div id="stageMainButtons" class="admin-grid-menu">
+            <button onclick="showAdminSection('addMember')" class="admin-grid-btn" style="border-top: 4px solid #00796b;">
+                <span class="icon">👤</span>
+                <span class="text">إضافة عضو</span>
+            </button>
+
+            <button onclick="openQuizManagementMenu()" class="admin-grid-btn" style="border-top: 4px solid #6a1b9a;">
+                <span class="icon">🧩</span>
+                <span class="text">إدارة المسابقات</span>
+            </button>
+
+            <button onclick="showAdminSection('addPoints')" class="admin-grid-btn" style="border-top: 4px solid #f57c00;">
+                <span class="icon">⭐</span>
+                <span class="text">إضافة وخصم نقاط</span>
+            </button>
+
+            <button onclick="showAdminSection('membersList')" class="admin-grid-btn" style="border-top: 4px solid #d81b60;">
+                <span class="icon">📋</span>
+                <span class="text">قائمة الأعضاء وحذفهم</span>
+            </button>
         </div>
 
         <!-- 1. قسم إضافة عضو -->
@@ -205,9 +221,12 @@
         </div>
 
         <div id="stageFooterButtons" style="text-align: center; margin-top: 15px;">
-            <button onclick="toggleLeaderboardMenu()" class="btn-primary btn-orange">📊 معرفة نقاط الأعضاء</button>
-            <br><br>
-            <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
+            <button onclick="toggleLeaderboardMenu()" class="admin-grid-btn" style="border-top: 4px solid #ff9800; width: 100%; margin-bottom: 10px;">
+                <span class="icon">📊</span>
+                <span class="text">معرفة نقاط الأعضاء</span>
+            </button>
+            <br>
+            <button id="backBtn" onclick="backToAdminMain()" class="btn-primary btn-grey" style="width: 100%;">🔙 الرجوع للقائمة الرئيسية</button>
         </div>
 
         <div id="leaderboardMenuSelection" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 350px; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000; text-align: center;">
