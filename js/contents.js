@@ -10,7 +10,7 @@ function closePublishModal() {
     if (modal) modal.style.display = 'none';
 }
 
-// دالة لعرض معاينة جميع الصور المختارة
+// دالة لعرض معاينة جميع الصور المختارة بجانب بعضها
 function previewSelectedImages(event) {
     let files = event.target.files;
     let previewContainer = document.getElementById('imagePreviewContainer');
@@ -18,7 +18,7 @@ function previewSelectedImages(event) {
     
     if (!previewContainer || !previewList) return;
     
-    previewList.innerHTML = ""; // مسح المعاينة القديمة
+    previewList.innerHTML = ""; 
 
     if (files.length > 0) {
         previewContainer.style.display = 'block';
@@ -30,7 +30,6 @@ function previewSelectedImages(event) {
                 reader.onload = function(e) {
                     let img = document.createElement('img');
                     img.src = e.target.result;
-                    // حجم الصورة المصغرة لكي تظهر مرتبة بجانب بعضها
                     img.style.width = "70px";
                     img.style.height = "70px";
                     img.style.objectFit = "cover";
@@ -135,35 +134,27 @@ function closeContentsModal() {
     if (modal) modal.style.display = 'none';
 }
 
-// فتح القائمة الفرعية الرئيسية للمحتويات
+// ================= القائمة الفرعية وإدارة المحتويات =================
+
 function openContentsAdminMenu() {
     let menuModal = document.getElementById('contentsAdminMenuModal');
-    if (menuModal) {
-        menuModal.style.display = 'flex';
-    }
+    if (menuModal) menuModal.style.display = 'flex';
 }
 
-// إغلاق القائمة الفرعية الرئيسية
 function closeContentsAdminMenu() {
     let menuModal = document.getElementById('contentsAdminMenuModal');
-    if (menuModal) {
-        menuModal.style.display = 'none';
-    }
+    if (menuModal) menuModal.style.display = 'none';
 }
 
-// فتح نافذة النشر من داخل القائمة الفرعية وإغلاق القائمة
 function openPublishModalFromMenu() {
     closeContentsAdminMenu();
     openPublishModal(); 
 }
 
-// فتح نافذة إدارة وحذف المحتويات من داخل القائمة الفرعية وإغلاق القائمة
 function openManageContentsModalFromMenu() {
     closeContentsAdminMenu();
     openManageContentsModal(); 
 }
-
-// ================= نظام إدارة وحذف المحتويات المنشورة =================
 
 // فتح نافذة إدارة وحذف المحتويات
 function openManageContentsModal() {
@@ -177,9 +168,7 @@ function openManageContentsModal() {
 // إغلاق نافذة إدارة المحتويات
 function closeManageContentsModal() {
     let modal = document.getElementById('manageContentsModal');
-    if (modal) {
-        modal.style.display = 'none';
-    }
+    if (modal) modal.style.display = 'none';
 }
 
 // عرض قائمة المحتويات المنشورة مع التاريخ وزر الحذف
