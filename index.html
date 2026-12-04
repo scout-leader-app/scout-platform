@@ -46,44 +46,34 @@
         <p id="errorMsg" style="color: red;"></p>
     </div>
 
-    <!-- 2. لوحة حساب الكشاف بتصميم شبكي أنيق -->
-<div id="profileDashboard" class="box-card" style="display: none; text-align: center;">
-    <h2>مرحباً بك، <span id="displayName"></span> 👋</h2>
-    <p><b>المرحلة الدراسية:</b> <span id="displayStage"></span></p>
+    <!-- 2. لوحة حساب الكشاف -->
+    <div id="profileDashboard" class="box-card" style="display: none; text-align: center;">
+        <h2>مرحباً بك، <span id="displayName"></span> 👋</h2>
+        <p><b>المرحلة الدراسية:</b> <span id="displayStage"></span></p>
 
-    <div id="scoutMainMenu" class="admin-grid-menu" style="margin: 20px 0;">
-        <button onclick="showScoutSection('points')" class="admin-grid-btn" style="border-top: 4px solid #2e7d32;">
-            <span class="icon">📊</span>
-            <span class="text">معرفة النقاط</span>
-        </button>
+        <div id="scoutMainMenu" style="margin: 20px 0; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <button onclick="showScoutSection('points')" class="btn-primary btn-full">📊 معرفة النقاط</button>
+            <button onclick="openQuizMenu()" class="btn-primary btn-blue btn-full">🧩 المسابقات</button>
+            <!-- زر تنزيل المحتويات الثابت للكشاف -->
+            <button onclick="openContentsModal()" class="btn-primary" style="background:#1b5e20; width: 100%;">📥 تنزيل المحتويات والملفات</button>
+        </div>
 
-        <button onclick="openQuizMenu()" class="admin-grid-btn" style="border-top: 4px solid #0288d1;">
-            <span class="icon">🧩</span>
-            <span class="text">المسابقات</span>
-        </button>
-
-        <button onclick="openContentsModal()" class="admin-grid-btn" style="border-top: 4px solid #1b5e20; grid-column: span 2;">
-            <span class="icon">📥</span>
-            <span class="text">تنزيل المحتويات والملفات</span>
-        </button>
-    </div>
-
-    <div id="scoutPointsSection" class="sub-panel" style="display: none; background-color: #e8f5e9;">
-        <h3 style="margin: 0; color: #1b5e20;">رصيد نقاطك الحالي:</h3>
-        <h1 style="margin: 10px 0; color: #2e7d32;">⭐ <span id="displayPoints"></span> نقطة</h1>
-        <br>
-        <button onclick="backToScoutMenu()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
-    </div>
-
-    <div id="scoutQuizzesSection" class="sub-panel" style="display: none; background-color: #e3f2fd; text-align: right;">
-        <h3 style="margin-top: 0; text-align: center; color: #1565c0;">المسابقات المتاحة لقطاعك</h3>
-        <div id="quizzesList"></div>
-        <div style="text-align: center; margin-top: 15px;">
+        <div id="scoutPointsSection" class="sub-panel" style="display: none; background-color: #e8f5e9;">
+            <h3 style="margin: 0; color: #1b5e20;">رصيد نقاطك الحالي:</h3>
+            <h1 style="margin: 10px 0; color: #2e7d32;">⭐ <span id="displayPoints"></span> نقطة</h1>
+            <br>
             <button onclick="backToScoutMenu()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
         </div>
-    </div>
-</div>
 
+        <div id="scoutQuizzesSection" class="sub-panel" style="display: none; background-color: #e3f2fd; text-align: right;">
+            <h3 style="margin-top: 0; text-align: center; color: #1565c0;">المسابقات المتاحة لقطاعك</h3>
+            <div id="quizzesList"></div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button onclick="backToScoutMenu()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
+            </div>
+        </div>
+    </div>
+    
     <!-- 3. الشاشة الرئيسية للقائد العام (الليدر) بتصميم شبكي احترافي -->
 <div id="adminMainPanel" class="box-card" style="display: none; text-align: center; background-color: #e3f2fd; width: 450px; max-width: 95%;">
     <h2>👑 لوحة القائد العام (الليدر)</h2>
