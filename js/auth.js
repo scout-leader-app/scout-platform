@@ -97,17 +97,32 @@ function confirmLogout() {
     closeLogoutModal();
     loggedInScout = null;
     isSuperAdmin = false;
-    document.getElementById('adminMainPanel').style.display = 'block';
-    document.getElementById('adminPublishSection').style.display = 'block'; // 👈 أضف هذا السطر هنا
-    document.getElementById('profileDashboard').style.display = 'none';
-    document.getElementById('adminMainPanel').style.display = 'none';
-    document.getElementById('stageControlBox').style.display = 'none';
-    document.getElementById('topLogoutBtn').style.display = 'none';
-    document.getElementById('loginBox').style.display = 'block';
-    document.getElementById('scoutName').value = "";
-    document.getElementById('scoutStage').value = "";
-    document.getElementById('scoutCode').value = "";
-    document.getElementById('adminPublishSection').style.display = 'none'; // 👈 لإخفائه عند الخروج
+    
+    // إخفاء جميع اللوحات وإظهار صندوق تسجيل الدخول فقط
+    let adminMain = document.getElementById('adminMainPanel');
+    if (adminMain) adminMain.style.display = 'none';
+
+    let profileDash = document.getElementById('profileDashboard');
+    if (profileDash) profileDash.style.display = 'none';
+
+    let stageBox = document.getElementById('stageControlBox');
+    if (stageBox) stageBox.style.display = 'none';
+
+    let logoutBtn = document.getElementById('topLogoutBtn');
+    if (logoutBtn) logoutBtn.style.display = 'none';
+
+    let loginBox = document.getElementById('loginBox');
+    if (loginBox) loginBox.style.display = 'block';
+
+    // تفريغ حقول الإدخال
+    let sName = document.getElementById('scoutName');
+    if (sName) sName.value = "";
+
+    let sStage = document.getElementById('scoutStage');
+    if (sStage) sStage.value = "";
+
+    let sCode = document.getElementById('scoutCode');
+    if (sCode) sCode.value = "";
 }
 
 // دالة أمان إضافية لضمان عمل قائمة الكشاف بسلاسة
