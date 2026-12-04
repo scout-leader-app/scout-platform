@@ -5,9 +5,23 @@ function showQuizTrackingPanel() {
     let contentContainer = document.getElementById('quizTrackingModalContent');
     let trackingModal = document.getElementById('quizTrackingModal');
     
-    if (!trackingModal || !contentContainer) {
-        console.error("عنصر النافذة المنبثقة غير موجود في HTML!");
-        return;
+    // إذا كانت النافذة المنبثقة غير موجودة في الـ HTML، سنقوم بإنشائها برمجياً لضمان عدم حدوث خطأ
+    if (!trackingModal) {
+        let modalDiv = document.createElement('div');
+        modalDiv.id = 'quizTrackingModal';
+        modalDiv.style.cssText = "display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; flex-direction:column; justify-content:center; align-items:center; color:white; overflow-y:auto; padding:20px;";
+        modalDiv.innerHTML = `
+            <div style="background:white; color:#333; padding:25px; border-radius:12px; width:90%; max-width:600px; max-height:80vh; overflow-y:auto; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3); text-align:right;">
+                <button onclick="closeQuizTrackingModal()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
+                <h3 style="color: #0288d1; margin-top: 0; margin-bottom: 20px;">📊 تقرير متابعة حل المسابقات</h3>
+                <div id="quizTrackingModalContent"></div>
+                <br>
+                <button onclick="closeQuizTrackingModal()" class="btn-primary" style="background:#d32f2f; width:100%; padding:10px; margin-top:10px; border:none; border-radius:6px; color:white; font-weight:bold; cursor:pointer;">إغلاق النافذة</button>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+        contentContainer = document.getElementById('quizTrackingModalContent');
+        trackingModal = modalDiv;
     }
 
     let html = "";
@@ -38,17 +52,12 @@ function showQuizTrackingPanel() {
     }
 
     contentContainer.innerHTML = html;
-    trackingModal.style.display = 'flex'; // إظهار النافذة المنبثقة
+    trackingModal.style.display = 'flex';
 }
 
 function closeQuizTrackingModal() {
     let trackingModal = document.getElementById('quizTrackingModal');
     if (trackingModal) {
-        trackingModal.style.display = 'none'; // إخفاء النافذة المنبثقة
+        trackingModal.style.display = 'none';
     }
-}
-
-// دالة توافقية لكي لا يحدث خطأ إذا تم استدعاؤها بالخطأ
-function hideQuizTrackingPanel() {
-    closeQuizTrackingModal();
 }
