@@ -10,26 +10,40 @@ function closePublishModal() {
     if (modal) modal.style.display = 'none';
 }
 
-// دالة لعرض معاينة الصورة فور اختيارها
-// دالة لعرض معاينة الصورة فور اختيارها
-function previewSelectedImage(event) {
-    let file = event.target.files[0];
+// دالة لعرض معاينة جميع الصور المختارة
+function previewSelectedImages(event) {
+    let files = event.target.files;
     let previewContainer = document.getElementById('imagePreviewContainer');
-    let previewImage = document.getElementById('imagePreview');
+    let previewList = document.getElementById('previewList');
+    
+    previewList.innerHTML = ""; // مسح المعاينة القديمة
 
-    if (file && file.type.startsWith('image/')) {
-        let reader = new FileReader();
-        reader.onload = function(e) {
-            previewImage.src = e.target.result;
-            previewContainer.style.display = 'block'; // إظهار صندوق المعاينة
+    if (files.length > 0) {
+        previewContainer.style.display = 'block';
+        
+        for (let i = 0; i < files.length; i++) {
+            let file = files[i];
+            if (file.type.startsWith('image/')) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    let img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = "60px";
+                    img.style.height = "60px";
+                    img.style.objectFit = "cover";
+                    img.style.borderRadius = "4px";
+                    img.style.border = "1px solid #ddd";
+                    previewList.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            }
         }
-        reader.readAsDataURL(file);
     } else {
-        previewContainer.style.display = 'none'; // إخفاء المعاينة إذا لم تكن صورة
+        previewContainer.style.display = 'none';
     }
 }
 
-// تعديل دالة نشر المحتوى لتنظيف المعاينة بعد النشر
+// دالة نشر المحتوى المتعدد
 function publishNewContent() {
     let titleElement = document.getElementById('contentTitle');
     let fileInput = document.getElementById('contentFile');
@@ -41,37 +55,45 @@ function publishNewContent() {
     let target = targetElement.value;
 
     if (!title || fileInput.files.length === 0) {
-        alert("⚠️ يرجى إدخال عنوان المحتوى واختيار ملف أو صورة من جهازك!");
+        alert("⚠️ يرجى إدخال عنوان المحتوى واختيار صورة أو ملف واحد على الأقل!");
         return;
     }
 
-    let file = fileInput.files[0];
-    let reader = new FileReader();
+    let files = fileInput.files;
+    let mediaContents = JSON.parse(localStorage.getItem('mediaContents')) || [];
+    let processedCount = 0;
 
-    reader.onload = function(event) {
-        let fileDataUrl = event.target.result;
+    for (let i = 0; i < files.length; i++) {
+        let file = files[i];
+        let reader = new FileReader();
 
-        let mediaContents = JSON.parse(localStorage.getItem('mediaContents')) || [];
-        mediaContents.push({
-            id: Date.now(),
-            title: title,
-            url: fileDataUrl,
-            targetStage: target
-        });
+        reader.onload = function(event) {
+            let fileDataUrl = event.target.result;
 
-        localStorage.setItem('mediaContents', JSON.stringify(mediaContents));
-        alert("✅ تم نشر الملف بنجاح!");
-        
-        // إعادة تعيين الحقول وإخفاء المعاينة
-        titleElement.value = "";
-        fileInput.value = "";
-        document.getElementById('imagePreviewContainer').style.display = 'none';
-        closePublishModal();
-    };
+            mediaContents.push({
+                id: Date.now() + i,
+                title: files.length > 1 ? `${title} (${i + 1})` : title,
+                url: fileDataUrl,
+                targetStage: target
+            });
 
-    reader.readAsDataURL(file);
+            processedCount++;
+
+            if (processedCount === files.length) {
+                localStorage.setItem('mediaContents', JSON.stringify(mediaContents));
+                alert("✅ تم نشر جميع الصور والملفات بنجاح!");
+                
+                titleElement.value = "";
+                fileInput.value = "";
+                document.getElementById('imagePreviewContainer').style.display = 'none';
+                document.getElementById('previewList').innerHTML = "";
+                closePublishModal();
+            }
+        };
+
+        reader.readAsDataURL(file);
+    }
 }
-
 function openContentsModal() {
     const listContainer = document.getElementById('contentsList');
     if (!listContainer) return;
