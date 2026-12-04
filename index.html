@@ -78,11 +78,7 @@
     <div id="adminMainPanel" class="box-card" style="display: none; text-align: center; background-color: #e3f2fd;">
         <h2>👑 لوحة القائد العام (الليدر)</h2>
         
-        <!-- ضع زر النشر هنا في الأعلى تماماً ليكون ثابتاً ولا يتأثر بالتنقل -->
-        <button onclick="openPublishModal()" class="btn-primary" style="background:#2e7d32; width: 100%; margin-bottom: 15px;">📢 نشر صور ومحتويات للتنزيل</button>
-
         <button onclick="toggleGlobalQuizForm()" class="btn-primary btn-purple btn-full" style="margin-bottom: 10px;">➕ إضافة مسابقة عامة</button>
-        
         <button onclick="showQuizTrackingPanel()" class="btn-primary btn-full" style="background-color: #0288d1; margin-bottom: 10px;">📊 متابعة حلول المسابقات</button>
        
         <p>اختر لوحة التحكم الخاصة بالقطاع:</p>
@@ -93,6 +89,11 @@
             <button onclick="openStageControl('ثانوي')" class="btn-primary btn-blue">قطاع الثانوي 🎓</button>
             <button onclick="openStageControl('جامعي')" class="btn-primary btn-blue">قطاع الجامعي 🏛️</button>
         </div>
+    </div>
+
+    <!-- صندوق مستقل وثابت تماماً لنشر المحتويات (لا يتأثر بالتنقل) -->
+    <div id="adminPublishSection" class="box-card" style="display: none; text-align: center; background-color: #e8f5e9; width: 320px; margin-top: 10px;">
+        <button onclick="openPublishModal()" class="btn-primary" style="background:#2e7d32; width: 100%;">📢 نشر صور ومحتويات للتنزيل</button>
     </div>
 
     <!-- قائمة إضافة مسابقة عامة المتكاملة -->
