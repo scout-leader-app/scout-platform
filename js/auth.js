@@ -97,6 +97,8 @@ function confirmLogout() {
     closeLogoutModal();
     loggedInScout = null;
     isSuperAdmin = false;
+    document.getElementById('adminMainPanel').style.display = 'block';
+    document.getElementById('adminPublishSection').style.display = 'block'; // 👈 أضف هذا السطر لإظهار الزر الثابت
     document.getElementById('profileDashboard').style.display = 'none';
     document.getElementById('adminMainPanel').style.display = 'none';
     document.getElementById('stageControlBox').style.display = 'none';
