@@ -31,16 +31,33 @@ h1 {
     border-radius: 5px;
 }
 
+/* تنسيق موحد واحترافي لكافة الأزرار الأساسية في المنصة (مع تثبيت الحجم لمنع التغير المفاجئ) */
 .btn-primary {
     background-color: #2e7d32;
     color: white;
     border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: bold;
+    font-family: inherit;
+    font-size: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.btn-primary:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    opacity: 0.95;
+    transform: none !important; /* يمنع الزر من التكبير أو التغير */
+}
+
+/* الألوان الاحترافية للأزرار المختلفة */
 .btn-blue { background-color: #0288d1; }
 .btn-purple { background-color: #6a1b9a; }
 .btn-teal { background-color: #00796b; }
@@ -54,7 +71,7 @@ h1 {
     margin-bottom: 8px;
 }
 
-/* شبكة الأزرار الاحترافية المشابهة لمنصات التعليم (شكل الأزرار المربعة المنسقة) */
+/* شبكة الأزرار الاحترافية المشابهة لمنصات التعليم (شكل الأزرار المربعة المنسقة وثابتة الأبعاد) */
 .admin-grid-menu {
     display: grid;
     grid-template-columns: repeat(2, 1fr); /* عمودين بجانب بعضهما */
@@ -72,7 +89,6 @@ h1 {
     text-align: center;
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: all 0.2s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -81,23 +97,26 @@ h1 {
     font-family: inherit;
     width: 100%;
     box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .admin-grid-btn:hover {
     background: #f8f9fa;
     border-color: #0288d1;
-    transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transform: none !important; /* تثبيت الحجم تماماً عند المرور بالمؤشر */
 }
 
 .admin-grid-btn span.icon {
     font-size: 24px;
+    line-height: 1;
 }
 
 .admin-grid-btn span.text {
     font-size: 14px;
     font-weight: bold;
     color: #333;
+    line-height: 1.2;
 }
 
 .admin-grid-btns {
@@ -248,43 +267,4 @@ td {
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     padding: 20px;
-}
-
-/* تنسيق موحد واحترافي لكافة الأزرار الأساسية في المنصة */
-.btn-primary {
-    background-color: #2e7d32;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    font-family: inherit;
-    font-size: 15px;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    opacity: 0.95;
-}
-
-/* الألوان الاحترافية للأزرار المختلفة */
-.btn-blue { background-color: #0288d1; }
-.btn-purple { background-color: #6a1b9a; }
-.btn-teal { background-color: #00796b; }
-.btn-pink { background-color: #d81b60; }
-.btn-orange { background-color: #f57c00; }
-.btn-grey { background-color: #757575; }
-.btn-danger { background-color: #d32f2f; }
-
-.btn-full {
-    width: 100%;
-    margin-bottom: 8px;
 }
