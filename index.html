@@ -76,7 +76,7 @@
             </div>
         </div>
 
-        <!-- صندوق الإشعارات الخاص بالكشاف أصبح هنا بداخل لوحته حصرياً -->
+        <!-- صندوق الإشعارات الخاص بالكشاف بداخل لوحته حصرياً -->
         <div style="margin-top: 25px; text-align: right; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd;">
             <h4 style="margin-top: 0; color: #1565c0; text-align: center;">🔔 صندوق الإشعارات والتنبيهات</h4>
             <div id="memberNotificationsContainer"></div>
@@ -408,13 +408,13 @@
         </div>
     </div>
 
-    <!-- نافذة إرسال الإشعارات والتنبيهات -->
+    <!-- نافذة إرسال الإشعارات والرسائل (تحتوي على الزرارين الخيارين) -->
     <div id="notificationModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
         <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:420px; text-align:right; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
             <button onclick="closeNotificationModal()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
             <h3 style="color: #6a1b9a; text-align: center; margin-top:0;">📢 لوحة إرسال الرسائل والتنبيهات</h3>
             
-            <label style="font-weight: bold; display:block; margin-bottom:5px;">نوع الرسالة:</label>
+            <label style="font-weight: bold; display:block; margin-bottom:5px;">نوع الرسالة / القرار:</label>
             <select id="notifType" class="input-field" style="width:100%; margin-bottom:12px;">
                 <option value="إشعار">إشعار عادي</option>
                 <option value="تنبيه">تنبيه هام</option>
@@ -422,34 +422,29 @@
                 <option value="فصل">قرار فصل</option>
             </select>
 
-            <label style="font-weight: bold; display:block; margin-bottom:5px;">موجه إلى:</label>
+            <label style="font-weight: bold; display:block; margin-bottom:5px;">جهة الإرسال (اختر أحد الخيارين):</label>
             <select id="notifTargetType" class="input-field" style="width:100%; margin-bottom:12px;" onchange="handleNotificationTargetChange()">
-                <option value="">-- اختر جهة الإرسال --</option>
-                <option value="stage">قطاع دراسي بالكامل</option>
-                <option value="scout">عضو محدد (كشاف بعينه)</option>
+                <option value="">-- اضغط لاختيار جهة الإرسال --</option>
+                <option value="stage">📍 قطاعي الخاص بالكامل</option>
+                <option value="scout">👤 عضو محدد (كشاف بعينه)</option>
             </select>
 
-            <!-- خيار القطاع (يظهر عند اختيار قطاع) -->
-            <div id="notifStageSelectDiv" style="display:none; margin-bottom:12px;">
-                <label style="font-weight: bold; display:block; margin-bottom:5px;">اختر القطاع:</label>
-                <select id="notifStageSelect" class="input-field" style="width:100%;">
-                    <option value="ابتدائي">قطاع الابتدائي</option>
-                    <option value="إعدادي">قطاع الإعدادي</option>
-                    <option value="ثانوي">قطاع الثانوي</option>
-                    <option value="جامعي">قطاع الجامعي</option>
-                </select>
+            <!-- خيار القطاع الخاص بي -->
+            <div id="notifStageSelectDiv" style="display:none; margin-bottom:12px; background:#f1f8e9; padding:10px; border-radius:8px;">
+                <label style="font-weight: bold; display:block; margin-bottom:5px; color:#2e7d32;">إرسال إلى:</label>
+                <span id="targetStageNameDisplay" style="font-weight:bold; color:#1b5e20;">قطاعي الحالي</span>
             </div>
 
-            <!-- خيار العضو (يظهر عند اختيار عضو) -->
-            <div id="notifScoutSelectDiv" style="display:none; margin-bottom:12px;">
-                <label style="font-weight: bold; display:block; margin-bottom:5px;">اختر العضو:</label>
+            <!-- خيار عضو محدد -->
+            <div id="notifScoutSelectDiv" style="display:none; margin-bottom:12px; background:#e3f2fd; padding:10px; border-radius:8px;">
+                <label style="font-weight: bold; display:block; margin-bottom:5px; color:#0288d1;">اختر العضو المطلوب:</label>
                 <select id="notifScoutSelect" class="input-field" style="width:100%;"></select>
             </div>
 
-            <label style="font-weight: bold; display:block; margin-bottom:5px;">محتوى الرسالة / نص الإشعار:</label>
-            <textarea id="notifMessageText" class="input-field" placeholder="اكتب تفاصيل التنبيه أو القرار هنا..." style="width:100%; height:90px; resize:none; margin-bottom:15px;"></textarea>
+            <label style="font-weight: bold; display:block; margin-bottom:5px;">محتوى الرسالة:</label>
+            <textarea id="notifMessageText" class="input-field" placeholder="اكتب نص التنبيه أو القرار هنا..." style="width:100%; height:90px; resize:none; margin-bottom:15px;"></textarea>
 
-            <button onclick="sendCustomNotification()" class="btn-primary btn-purple" style="width:100%;">🚀 إرسال الآن</button>
+            <button onclick="sendCustomNotification()" class="btn-primary btn-purple" style="width:100%;">🚀 إرسال الرسالة الآن</button>
         </div>
     </div>
     
