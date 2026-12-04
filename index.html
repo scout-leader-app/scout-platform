@@ -18,11 +18,11 @@
     <!-- زر الإشعارات العائم في أعلى اليسار للقادة -->
     <button onclick="openNotificationModal()" class="btn-primary btn-purple" style="position: fixed; top: 15px; left: 15px; z-index: 1000; padding: 6px 14px; font-size: 13px; border-radius: 8px; display: none;" id="topNotificationBtn">📢 إرسال إشعارات</button>
 
-    <!-- أيقونة الجرس العائمة في أعلى اليسار للإشعارات -->
-    <div onclick="openMemberNotificationsModal()" style="position: fixed; top: 15px; left: 15px; z-index: 1000; cursor: pointer; background: white; padding: 8px 12px; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center;" id="bellNotificationBtn" title="الإشعارات والتنبيهات">
+    <!-- أيقونة الجرس العائمة في أعلى اليسار للإشعارات (تم ضبطها لتكون دائرية واحترافية) -->
+    <div onclick="openMemberNotificationsModal()" style="position: fixed; top: 15px; left: 15px; z-index: 1000; cursor: pointer; background: #ffffff; width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 3px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; display: none;" id="bellNotificationBtn" title="الإشعارات والتنبيهات">
         <span style="font-size: 20px;">🔔</span>
         <!-- عداد الإشعارات الحمراء (يخفى تلقائياً لو مفيش رسائل جديدة) -->
-        <span id="notificationBadge" style="position: absolute; top: 0; right: 0; background: red; color: white; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 50%; display: none;">0</span>
+        <span id="notificationBadge" style="position: absolute; top: -2px; right: -2px; background: red; color: white; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 50%; display: none;">0</span>
     </div>
     
     <h1>⚜️ منصة الكشافة الرقمية ⚜️</h1>
@@ -81,12 +81,6 @@
             <div style="text-align: center; margin-top: 15px;">
                 <button onclick="backToScoutMenu()" class="btn-primary btn-grey">🔙 الرجوع للقائمة الرئيسية</button>
             </div>
-        </div>
-
-        <!-- صندوق الإشعارات الخاص بالكشاف بداخل لوحته حصرياً -->
-        <div style="margin-top: 25px; text-align: right; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd;">
-            <h4 style="margin-top: 0; color: #1565c0; text-align: center;">🔔 صندوق الإشعارات والتنبيهات</h4>
-            <div id="memberNotificationsContainer"></div>
         </div>
     </div>
     
@@ -415,7 +409,7 @@
         </div>
     </div>
 
-    <!-- نافذة إرسال الإشعارات والرسائل (تحتوي على الزرارين الخيارين) -->
+    <!-- نافذة إرسال الإشعارات والرسائل للقادة -->
     <div id="notificationModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
         <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:420px; text-align:right; position:relative; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
             <button onclick="closeNotificationModal()" style="position:absolute; top:15px; left:15px; background:red; color:white; border:none; font-size:16px; border-radius:50%; width:30px; height:30px; cursor:pointer;">✕</button>
